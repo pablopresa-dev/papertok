@@ -1,0 +1,83 @@
+{
+  "runId": "baseline-E2-2026-12-09T21-41-14-460Z",
+  "caseId": "E2",
+  "variant": "baseline",
+  "commit": "58fd84fe",
+  "dirtyWorkerTree": false,
+  "promptVersion": "paper-rewrite-v3",
+  "level": "university",
+  "paper": {
+    "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+    "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7745181/pdf/NEJMoa2034577.pdf",
+    "doi": "10.1056/NEJMoa2034577"
+  },
+  "startedAt": "2026-12-09T21:41:14.460Z",
+  "config": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "extraction": "workers-ai-remote",
+    "overrides": []
+  },
+  "httpStatus": 200,
+  "durationMs": 236,
+  "modelCalls": [],
+  "productLog": [
+    {
+      "level": "university",
+      "label": "AI rewrite",
+      "model": "claude-opus-5-5",
+      "language": "en",
+      "sections": 0,
+      "rawLength": 0,
+      "firstTextAtMs": 0,
+      "durationMs": 221,
+      "pdfMs": 212,
+      "pdfBytes": 0,
+      "textChars": 0,
+      "kvHit": false,
+      "upstreamStatus": 0,
+      "refunded": true,
+      "stage": "source",
+      "code": "AI_REWRITE_NEEDS_FULL_TEXT",
+      "detail": "not_pdf",
+      "outcome": "stream_failed"
+    }
+  ],
+  "quotaLedger": {
+    "reserve": 1,
+    "release": 1
+  },
+  "events": [
+    {
+      "type": "meta",
+      "level": "university",
+      "language": "en",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "promptVersion": "paper-rewrite-v3",
+      "sourceBasis": "full_text",
+      "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+      "doi": "10.1056/NEJMoa2034577",
+      "pdfUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7745181/pdf/NEJMoa2034577.pdf",
+      "remainingUses": 999,
+      "cached": false
+    },
+    {
+      "type": "error",
+      "code": "AI_REWRITE_NEEDS_FULL_TEXT",
+      "detail": "not_pdf"
+    }
+  ],
+  "output": {
+    "sections": 0,
+    "chars": 0,
+    "words": 0
+  },
+  "numericCheck": {
+    "extractor": "none",
+    "sourceChars": 0,
+    "sourceTruncated": false,
+    "outputNumbers": 0,
+    "unsupported": null
+  }
+}

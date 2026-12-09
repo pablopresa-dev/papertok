@@ -1,0 +1,76 @@
+[
+  {
+    "id": "E1",
+    "variant": "baseline",
+    "checked": true,
+    "numbers": 78,
+    "distinct": 42,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "E2",
+    "variant": "baseline",
+    "checked": false
+  },
+  {
+    "id": "E3",
+    "variant": "baseline",
+    "checked": true,
+    "numbers": 8,
+    "distinct": 4,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "F1",
+    "variant": "baseline",
+    "checked": true,
+    "numbers": 16,
+    "distinct": 11,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "F2",
+    "variant": "baseline",
+    "checked": true,
+    "numbers": 0,
+    "distinct": 0,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "N1",
+    "variant": "baseline",
+    "checked": true,
+    "numbers": 106,
+    "distinct": 70,
+    "unsupported": [
+      "3.26",
+      "1980"
+    ],
+    "contexts": {
+      "1980": "s by their light, but no merger had ever been seen. In the 1970s and 1980s, a pair of orbiting stars called the binary ",
+      "3.26": "s away, with a range of $-180$ to $+160$ Mpc. One megaparsec is about 3.26 million light-years. The two black holes weig"
+    }
+  },
+  {
+    "id": "N2",
+    "variant": "baseline",
+    "checked": true,
+    "numbers": 209,
+    "distinct": 104,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "N3",
+    "variant": "baseline",
+    "checked": true,
+    "numbers": 278,
+    "distinct": 147,
+    "unsupported": [],
+    "contexts": {}
+  }
+]

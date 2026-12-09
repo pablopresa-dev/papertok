@@ -1,0 +1,226 @@
+2026-10-11 #63 fix(worker): retry a weekly digest on Tuesday after Monday's sources failed https://github.com/mugar123/papertok/pull/63
+2026-10-11 #62 feat(worker): ask OpenAlex once per question in a digest run https://github.com/mugar123/papertok/pull/62
+2026-10-14 #72 fix(ci): fork pull requests build against the public Worker URL https://github.com/mugar123/papertok/pull/72
+2026-10-14 #71 feat(nav): hide the Research tab while the MVP is trimmed https://github.com/mugar123/papertok/pull/71
+2026-10-15 #73 refactor(worker): remove the uncalled /ai/hooks and /ai/explain routes https://github.com/mugar123/papertok/pull/73
+2026-10-15 #74 fix(tooling): npm run check and the tests pass on Windows https://github.com/mugar123/papertok/pull/74
+2026-10-15 #75 chore(reader): drop copy and analytics left over from /ai/explain https://github.com/mugar123/papertok/pull/75
+2026-10-15 #76 feat(analytics): replace Vercel Web Analytics with cookieless PostHog EU https://github.com/mugar123/papertok/pull/76
+2026-10-16 #79 feat(analytics): keep Vercel Web Analytics beside PostHog https://github.com/mugar123/papertok/pull/79
+2026-10-16 #82 refactor: remove Research from the app https://github.com/mugar123/papertok/pull/82
+2026-10-16 #83 refactor(worker): retire GET /report/trends https://github.com/mugar123/papertok/pull/83
+2026-10-16 #84 refactor: remove comments from the app https://github.com/mugar123/papertok/pull/84
+2026-10-16 #85 refactor(worker): retire the /thread-anchor routes https://github.com/mugar123/papertok/pull/85
+2026-10-16 #86 fix(rules): close comments, paper stubs, reports and the moderation switch https://github.com/mugar123/papertok/pull/86
+2026-10-16 #87 refactor: remove public profiles, people follows and people search https://github.com/mugar123/papertok/pull/87
+2026-10-16 #88 fix(rules): close profiles, handles, the follow graph and the search index https://github.com/mugar123/papertok/pull/88
+2026-10-16 #89 refactor(worker): drop the profile institution copy and delete legacy comments with the account https://github.com/mugar123/papertok/pull/89
+2026-10-17 #91 fix(feed): rebuild the interaction aggregate with the newest likes first https://github.com/mugar123/papertok/pull/91
+2026-10-17 #90 refactor: remove the uploaded account photo and update the docs https://github.com/mugar123/papertok/pull/90
+2026-10-17 #104 fix(explorer): make the advanced filters apply to every entity list https://github.com/mugar123/papertok/pull/104
+2026-10-20 #106 fix(email): stop a background digest sync from re-subscribing a reader https://github.com/mugar123/papertok/pull/106
+2026-10-20 #107 feat(worker): keep Worker logs and report the deployed version in /health https://github.com/mugar123/papertok/pull/107
+2026-10-20 #108 fix(account): refuse deletion without a recent sign-in, before deleting anything https://github.com/mugar123/papertok/pull/108
+2026-10-20 #110 chore(deploy): send baseline frame, sniffing and referrer headers https://github.com/mugar123/papertok/pull/110
+2026-10-20 #111 feat(analytics): report app crashes and feed load failures as app_error https://github.com/mugar123/papertok/pull/111
+2026-10-20 #156 fix(worker): link only exact or hand-checked mail domains (PAP-56) https://github.com/mugar123/papertok/pull/156
+2026-10-20 #157 fix(worker): link covered universities whose mail domain ROR omits or misplaces (PAP-56) https://github.com/mugar123/papertok/pull/157
+2026-10-20 #158 feat(worker): add Alma resolvers for UVic-UCC, JKU Linz and PUC Chile (PAP-56) https://github.com/mugar123/papertok/pull/158
+2026-10-20 #153 fix(pwa): drop the redundant deploy reload, defer the rest to a route change (PAP-54) https://github.com/mugar123/papertok/pull/153
+2026-10-20 #155 fix(worker): read resolver answers by a completeness check, not XML validation (PAP-53) https://github.com/mugar123/papertok/pull/155
+2026-10-20 #154 perf(auth): report the session before loading Google's popup scripts (PAP-54) https://github.com/mugar123/papertok/pull/154
+2026-10-20 #159 fix(openalex): tag working papers and stop counting them as peer reviewed https://github.com/mugar123/papertok/pull/159
+2026-10-20 #152 perf(feed): show pages before Crossref and abstract recovery answer (PAP-54) https://github.com/mugar123/papertok/pull/152
+2026-10-20 #160 feat(feed): add OpenAlex working-paper series for economics readers (PAP-53) https://github.com/mugar123/papertok/pull/160
+2026-10-20 #191 fix(worker): refuse resolver answers whose tags the reader would misread (PAP-53) https://github.com/mugar123/papertok/pull/191
+2026-10-20 #177 fix(pwa): hold the deploy reload for writes issued while it waits (PAP-54) https://github.com/mugar123/papertok/pull/177
+2026-10-20 #180 fix(feed): keep late abstract and Crossref answers when a page lands (PAP-54) https://github.com/mugar123/papertok/pull/180
+2026-10-20 #181 fix(feed): run one first-page load and let a short first page continue (PAP-54) https://github.com/mugar123/papertok/pull/181
+2026-10-20 #200 fix(worker): apply the #191 review to the resolver tag check (PAP-53) https://github.com/mugar123/papertok/pull/200
+2026-10-21 #217 fix(taxonomy): resolve arXiv categories through an archive table (PAP-60) https://github.com/mugar123/papertok/pull/217
+2026-10-21 #218 fix(feed): keep arXiv's own categories through discovery and merges (PAP-64) https://github.com/mugar123/papertok/pull/218
+2026-10-21 #230 fix(feed): keep protocol chapters and future dates out of the biomedical lanes (PAP-74) https://github.com/mugar123/papertok/pull/230
+2026-10-21 #238 fix(feed): a reload skips pages the reader has seen instead of showing them again (PAP-75) https://github.com/mugar123/papertok/pull/238
+2026-10-21 #216 fix(feed): stop searching OpenAlex for the category labels' text (PAP-73) https://github.com/mugar123/papertok/pull/216
+2026-10-21 #219 fix(feed): keep every chosen interest in the queries and drop the relevance coin flip (PAP-75) https://github.com/mugar123/papertok/pull/219
+2026-10-21 #236 feat(feed): ask OpenAlex for the newest articles under a leaf's topics (PAP-73) https://github.com/mugar123/papertok/pull/236
+2026-10-21 #245 fix(classification): keep a paper's field through saving and liking (PAP-60) https://github.com/mugar123/papertok/pull/245
+2026-10-21 #244 fix(feed): specialist sources stop filing cards under the requested category (PAP-60) https://github.com/mugar123/papertok/pull/244
+2026-10-21 #198 fix(feed): keep journal rows reviewed beside working papers and page past emptied Explorer lists (PAP-53) https://github.com/mugar123/papertok/pull/198
+2026-10-21 #255 feat(feed): seen papers follow the reader across devices (PAP-72) https://github.com/mugar123/papertok/pull/255
+2026-10-21 #256 feat(feed): learn the OpenAlex concepts and topics a card carries (PAP-72) https://github.com/mugar123/papertok/pull/256
+2026-10-22 #261 fix(openalex): share answers across locations and stop needless calls (PAP-86) https://github.com/mugar123/papertok/pull/261
+2026-10-22 #264 fix(openalex): searches ask less and free lookups reserve nothing (PAP-86) https://github.com/mugar123/papertok/pull/264
+2026-10-22 #254 feat(reader): keep each reader's plain-words summaries, with a history in Settings (PAP-59) https://github.com/mugar123/papertok/pull/254
+2026-10-22 #259 fix(papers): DOI cards keep the right year and leave a missing date or abstract unknown (PAP-72) https://github.com/mugar123/papertok/pull/259
+2026-10-22 #278 fix(worker): cap the OpenAlex day at the key's whole allowance https://github.com/mugar123/papertok/pull/278
+2026-10-23 #257 docs(privacy): describe saved plain-words summaries and viewed papers (PAP-80) https://github.com/mugar123/papertok/pull/257
+2026-10-23 #258 fix(welcome): promise only what the feed does today (PAP-72) https://github.com/mugar123/papertok/pull/258
+2026-10-23 #282 fix(papers): an access no source states stays unknown (PAP-92) https://github.com/mugar123/papertok/pull/282
+2026-10-23 #284 fix(corpus): keep confirmed counts, take new arXiv versions, read PubMed online days and TeX names (PAP-96) https://github.com/mugar123/papertok/pull/284
+2026-10-23 #265 fix(papers): keep journal-confirmed rows reviewed across merges (PAP-85) https://github.com/mugar123/papertok/pull/265
+2026-10-23 #269 feat(openalex): budget tiers, observed ceiling, budget route and the harvest's own share (PAP-88) https://github.com/mugar123/papertok/pull/269
+2026-10-23 #289 fix(feed): serve the corpus ranking in order and keep its cache current (PAP-98) https://github.com/mugar123/papertok/pull/289
+2026-10-24 #287 fix(corpus): split the harvest's budgets between nightly runs, new follows and readers (PAP-97) https://github.com/mugar123/papertok/pull/287
+2026-10-24 #285 feat(feed): journal-article lanes for the 25 leaves the sample gate admits (PAP-99) https://github.com/mugar123/papertok/pull/285
+2026-10-24 #310 feat(corpus): journal lanes for whole areas, at least 3 per 15-card page (PAP-107) https://github.com/mugar123/papertok/pull/310
+2026-10-24 #311 feat(feed): one card in 15 is an unseen, highly cited paper from the reader's categories (ENG-99) https://github.com/mugar123/papertok/pull/311
+2026-10-25 #320 feat(corpus): journal lanes per leaf by OpenAlex source, gated on labelled samples (ENG-104) https://github.com/mugar123/papertok/pull/320
+2026-10-25 #321 fix(worker): health probes reserve in the quota ledger before calling a provider (ENG-125) https://github.com/mugar123/papertok/pull/321
+2026-10-25 #322 fix(institution): count library lookups against the reader's allowance (ENG-125) https://github.com/mugar123/papertok/pull/322
+2026-10-25 #323 fix(security): keep return paths and verification links on PaperTok (ENG-125) https://github.com/mugar123/papertok/pull/323
+2026-10-25 #324 fix(worker): key caches and share paths by what is actually sent (ENG-125) https://github.com/mugar123/papertok/pull/324
+2026-10-25 #325 fix(security): readers' embeddings share one daily cap (ENG-125) https://github.com/mugar123/papertok/pull/325
+2026-10-25 #329 fix(email): budget test emails and cap verification at 20 a day (ENG-125) https://github.com/mugar123/papertok/pull/329
+2026-10-25 #335 fix(scopus): end the view ladder at its first call on an outage or a refusal no view fixes (ENG-125) https://github.com/mugar123/papertok/pull/335
+2026-10-25 #336 fix(inspire): start the abstract lookup deadline when the request is sent (ENG-125) https://github.com/mugar123/papertok/pull/336
+2026-10-25 #348 docs(corpus): record the leaf-filing calibration and its labels (ENG-107) https://github.com/mugar123/papertok/pull/348
+2026-10-25 #366 fix(abstracts): a funding acknowledgement is not an abstract (ENG-105) https://github.com/mugar123/papertok/pull/366
+2026-10-26 #347 fix(feed): skip seen papers in the Worker and keep a walk's order 2 hours (ENG-103) https://github.com/mugar123/papertok/pull/347
+2026-10-26 #368 test: make timing tests wait on event order, not machine speed (ENG-87) https://github.com/mugar123/papertok/pull/368
+2026-10-26 #355 fix(records): keep unknown publication years unknown in domain-source and Hugging Face records (ENG-136) https://github.com/mugar123/papertok/pull/355
+2026-10-26 #351 fix(data): unknown dates, counts, categories and open-access flags stay unknown (ENG-125) https://github.com/mugar123/papertok/pull/351
+2026-10-26 #369 feat(openaire): read projects and publications from the Graph API V3 (ENG-28) https://github.com/mugar123/papertok/pull/369
+2026-10-26 #377 fix(auth): mobile sign-in survives a blocked popup or slow provider load (ENG-94) https://github.com/mugar123/papertok/pull/377
+2026-10-26 #363 fix(feed): keep the cause of a failed feed load (ENG-116) https://github.com/mugar123/papertok/pull/363
+2026-10-26 #370 fix(worker): validate federation entityID before storing it (ENG-68) https://github.com/mugar123/papertok/pull/370
+2026-10-26 #373 fix(ui): the Switch track and thumb scale together with text size (ENG-15) https://github.com/mugar123/papertok/pull/373
+2026-10-26 #372 fix(links): paper pages live at /paper/:key, old /public/paper/ links redirect (ENG-44) https://github.com/mugar123/papertok/pull/372
+2026-10-26 #330 fix(worker): keep anonymous callers from using up arXiv and figures (ENG-125) https://github.com/mugar123/papertok/pull/330
+2026-10-26 #361 fix(security): delete only owned shares on account deletion; notification writes skip the identity cache (ENG-125) https://github.com/mugar123/papertok/pull/361
+2026-10-26 #362 test(notifications): cover the identity verifier's outage and missing-key answers (ENG-125) https://github.com/mugar123/papertok/pull/362
+2026-10-26 #360 fix(lists): a refused write keeps the paper in its list and says so (ENG-125) https://github.com/mugar123/papertok/pull/360
+2026-10-26 #337 fix(explorer): encode the paper id in the project link (ENG-125) https://github.com/mugar123/papertok/pull/337
+2026-10-26 #352 fix(analytics): match acquisition channels on whole domains (ENG-125) https://github.com/mugar123/papertok/pull/352
+2026-10-26 #338 docs(worker): correct fallback-cache and ranking wording after #324 and #325 (ENG-125) https://github.com/mugar123/papertok/pull/338
+2026-10-26 #374 feat(privacy): show the Privacy button on the public pages a shared link opens (ENG-13) https://github.com/mugar123/papertok/pull/374
+2026-10-27 #396 docs(worker): measure the D1 rows and memory of the For You main page request (ENG-128) https://github.com/mugar123/papertok/pull/396
+2026-10-28 #415 feat(worker): run the Worker near the paper store's D1 and create quota ledger objects in WEUR (ENG-116) https://github.com/mugar123/papertok/pull/415
+2026-10-28 #365 fix(corpus): a journal article listed after its working paper makes the stored row reviewed (ENG-133) https://github.com/mugar123/papertok/pull/365
+2026-10-28 #417 fix(feed): start the store deadline after the ID token and keep the wait during the automatic retry (ENG-116) https://github.com/mugar123/papertok/pull/417
+2026-10-28 #407 perf(feed): read notable lanes in index order and look ids up with a json_each join (ENG-150) https://github.com/mugar123/papertok/pull/407
+2026-10-28 #406 fix(worker): answer an Identity Toolkit 5xx or 429 with 503 AUTH_UNAVAILABLE (ENG-155) https://github.com/mugar123/papertok/pull/406
+2026-10-28 #416 feat(worker): pin the fetch handler to Frankfurt beside the paper store's D1 (ENG-116) https://github.com/mugar123/papertok/pull/416
+2026-10-28 #410 feat(analytics): count Connections and Similar papers use separately (ENG-115) https://github.com/mugar123/papertok/pull/410
+2026-10-28 #409 feat: credit Crossref or Semantic Scholar for the abstract they supplied (ENG-109) https://github.com/mugar123/papertok/pull/409
+2026-10-28 #420 fix(feed): offer a notable paper only while its lane still holds it (ENG-150) https://github.com/mugar123/papertok/pull/420
+2026-10-28 #421 fix(feed): a cold start keeps its first load when a render lands before the load timer (ENG-116) https://github.com/mugar123/papertok/pull/421
+2026-10-28 #371 fix(lists): keep the index position through a paper and back (ENG-47) https://github.com/mugar123/papertok/pull/371
+2026-10-30 #418 feat(feed): readers without likes get notable cards from the years in turns (ENG-166) https://github.com/mugar123/papertok/pull/418
+2026-10-30 #426 feat(worker): log the steps of a feed request slower than 1.5 s https://github.com/mugar123/papertok/pull/426
+2026-10-30 #408 fix(lists): a refused removal keeps the paper in Favorites, Read later and Reading history (ENG-156) https://github.com/mugar123/papertok/pull/408
+2026-10-30 #427 perf(feed): read vectors as hex and rank them with less CPU, same results https://github.com/mugar123/papertok/pull/427
+2026-10-30 #425 fix(feed): let a feed load's first screen wait 10 s for the paper store https://github.com/mugar123/papertok/pull/425
+2026-10-30 #428 perf(feed): stop reading vectors once the ranks a page-numbered request serves are decided https://github.com/mugar123/papertok/pull/428
+2026-10-30 #429 fix(worker): let a feed page through when the quota ledger throws, as the docs say https://github.com/mugar123/papertok/pull/429
+2026-10-31 #422 fix(corpus): hide papers PubMed marks retracted and tag them Retracted https://github.com/mugar123/papertok/pull/422
+2026-10-31 #431 fix(worker): ping the paper store every minute so D1 does not sit idle before a feed entry https://github.com/mugar123/papertok/pull/431
+2026-10-31 #432 docs(worker): soften the D1 ping's claims, add removal order and schedules check https://github.com/mugar123/papertok/pull/432
+2026-10-31 #433 perf(latex): read \ensuremath, the stackrel tilde and \ifmmode in linear time https://github.com/mugar123/papertok/pull/433
+2026-10-31 #430 perf(feed): count the feed's minute ceilings in one ledger object per UTC hour https://github.com/mugar123/papertok/pull/430
+2026-11-02 #405 fix(latex): show font-command text in abstracts as plain prose https://github.com/mugar123/papertok/pull/405
+2026-11-03 #399 feat(follows): follow a journal from its Explorer page (ENG-123) https://github.com/mugar123/papertok/pull/399
+2026-11-03 #419 feat(feed): the share of notable cards follows each reader's engagement, between 1 in 15 and 1 in 3 (ENG-166) https://github.com/mugar123/papertok/pull/419
+2026-11-03 #400 feat(worker): public read-only MCP server, phase 1 (ENG-91) https://github.com/mugar123/papertok/pull/400
+2026-11-03 #375 feat(privacy): announce policy changes in the app to signed-in accounts (ENG-14) https://github.com/mugar123/papertok/pull/375
+2026-11-03 #435 fix(feed): space out and cap the retries of a failed next page (ENG-183) https://github.com/mugar123/papertok/pull/435
+2026-11-03 #437 feat(feed): show why a followed paper appears on its card https://github.com/mugar123/papertok/pull/437
+2026-11-03 #436 fix(feed): say a refresh failed only when it did, and keep focus on the refresh pill (ENG-176) https://github.com/mugar123/papertok/pull/436
+2026-11-03 #439 fix(read-state): unmark read under the same interaction id as mark read (ENG-173) https://github.com/mugar123/papertok/pull/439
+2026-11-03 #438 fix(feed): keep the feed request under the Worker's size limit when a reader has many follows (ENG-182) https://github.com/mugar123/papertok/pull/438
+2026-11-03 #440 fix(email): unwrap LaTeX in digest titles and excerpts (ENG-179) https://github.com/mugar123/papertok/pull/440
+2026-11-03 #444 fix(following): show a load failure instead of an empty Following feed https://github.com/mugar123/papertok/pull/444
+2026-11-03 #445 fix(following): follow the current follow list on the Following page https://github.com/mugar123/papertok/pull/445
+2026-11-03 #447 fix(following): recover Following reads, keep valid papers on partial failure, and stop shared-link Like from dropping a favorite https://github.com/mugar123/papertok/pull/447
+2026-11-03 #446 fix(mcp): do not claim peer review from an arXiv record's list of DOIs https://github.com/mugar123/papertok/pull/446
+2026-11-06 #450 fix(privacy): show the policy notice once per account, however it is closed (ENG-185) https://github.com/mugar123/papertok/pull/450
+2026-11-06 #443 fix(worker): keep every arXiv call 3 s apart with readers first, and put the digest on the beat (ENG-184) https://github.com/mugar123/papertok/pull/443
+2026-11-06 #453 fix: digest amounts, retried next page and blank follow query leftovers (ENG-187) https://github.com/mugar123/papertok/pull/453
+2026-11-06 #454 fix(feed): show the last visit's cards on any failed first load, announced once (ENG-188) https://github.com/mugar123/papertok/pull/454
+2026-11-07 #459 docs(agents): describe the single-switch analytics model (ENG-191) https://github.com/mugar123/papertok/pull/459
+2026-11-07 #442 fix(email): fill the weekly digest from the reader's interests instead of turning it off (ENG-163) https://github.com/mugar123/papertok/pull/442
+2026-11-07 #458 feat(analytics): record what the paper viewer opened, showed and how long it stayed visible (ENG-190) https://github.com/mugar123/papertok/pull/458
+2026-11-07 #457 fix(analytics): send a reduced user agent so PostHog stops filing every event as a bot (ENG-189) https://github.com/mugar123/papertok/pull/457
+2026-11-07 #460 fix(reader): keep reader_time to the consent and account it started under (ENG-194) https://github.com/mugar123/papertok/pull/460
+2026-11-07 #461 fix(analytics): clear PostHog's stored identity on opt-out and send only verified follow ids (ENG-192) https://github.com/mugar123/papertok/pull/461
+2026-11-08 #464 fix(privacy): remember the notice in the account, and show 2026-11-07 to no account again (ENG-196) https://github.com/mugar123/papertok/pull/464
+2026-11-08 #468 fix(lists): keep the phone row sheet named after each step (ENG-174) https://github.com/mugar123/papertok/pull/468
+2026-11-08 #470 fix(lists): keep focus in place after an accepted removal (ENG-172) https://github.com/mugar123/papertok/pull/470
+2026-11-08 #469 fix(feed): move a retry's focus to the card only once the veil has left (ENG-175) https://github.com/mugar123/papertok/pull/469
+2026-11-08 #471 fix(follows): an unfollow hands focus to the next row, not the leaving one (ENG-170) https://github.com/mugar123/papertok/pull/471
+2026-11-08 #472 fix(lists): leave moved focus alone, and keep the reader's place when a card or overlay closes (ENG-172) https://github.com/mugar123/papertok/pull/472
+2026-11-08 #473 fix(feed): keep the feed inert until the veil has left (ENG-175) https://github.com/mugar123/papertok/pull/473
+2026-11-09 #474 fix(email): an unsubscribe link from an earlier subscription no longer cancels a new one (ENG-193) https://github.com/mugar123/papertok/pull/474
+2026-11-09 #475 feat(email): prepare phase 2 of the digest subscription store, not switched on (refs ENG-193) https://github.com/mugar123/papertok/pull/475
+2026-11-13 #481 fix(worker): support official PostHog CLI login without bypassing sourcemaps https://github.com/mugar123/papertok/pull/481
+2026-11-15 #517 perf(feed): rank a page in up to two fewer D1 round trips and normalize vectors faster https://github.com/mugar123/papertok/pull/517
+2026-11-16 #519 fix(corpus): retry missing abstracts of young papers on a doubling schedule https://github.com/mugar123/papertok/pull/519
+2026-11-18 #522 fix(doi): DOI links keep # and ?, and a resolver link names the DOI in its path https://github.com/mugar123/papertok/pull/522
+2026-11-19 #521 fix(feed): the no-abstract card says what PaperTok found and links the publisher's page https://github.com/mugar123/papertok/pull/521
+2026-11-19 #520 feat(feed): give each onboarding area its own interest group, notable cards included https://github.com/mugar123/papertok/pull/520
+2026-11-19 #524 feat(analytics): ask readers with real use a two-question fit survey, once per version https://github.com/mugar123/papertok/pull/524
+2026-11-19 #525 feat(profile): connect an ORCID iD and show its publications on a private My profile page https://github.com/mugar123/papertok/pull/525
+2026-11-20 #527 feat(profile): list papers citing your work and your frequent coauthors on My profile https://github.com/mugar123/papertok/pull/527
+2026-11-20 #530 fix(profile): settle the review findings on ORCID citations and coauthors https://github.com/mugar123/papertok/pull/530
+2026-11-20 #526 feat(analytics): split survey answers by reading level, broad area and an optional role https://github.com/mugar123/papertok/pull/526
+2026-11-20 #528 feat(profile): suggest feed interests from ORCID publications https://github.com/mugar123/papertok/pull/528
+2026-11-20 #531 feat(metrics): collect private weekly author save contributions https://github.com/mugar123/papertok/pull/531
+2026-11-20 #532 fix(ai): answer the AI routes through Anthropic's Claude https://github.com/mugar123/papertok/pull/532
+2026-11-20 #533 feat(reader): show daily AI uses before opening a paper https://github.com/mugar123/papertok/pull/533
+2026-11-20 #534 Measure week-1 retention from existing visit events https://github.com/mugar123/papertok/pull/534
+2026-11-20 #536 Cover long followed searches in the feed request budget (ENG-149) https://github.com/mugar123/papertok/pull/536
+2026-11-20 #537 Fix the journal link in saved Library papers (ENG-164) https://github.com/mugar123/papertok/pull/537
+2026-11-20 #535 Add Essential and Curiosity interest priorities https://github.com/mugar123/papertok/pull/535
+2026-11-20 #529 feat(email): add a Cited your work section to the weekly digest https://github.com/mugar123/papertok/pull/529
+2026-11-20 #539 Count sessions with an action before the recommendation profile loads (ENG-181) https://github.com/mugar123/papertok/pull/539
+2026-11-20 #542 Resolve adjacent-percent highlights and bound LaTeX markup scans https://github.com/mugar123/papertok/pull/542
+2026-11-20 #540 Show study type and trial registration on paper cards (ENG-84) https://github.com/mugar123/papertok/pull/540
+2026-11-20 #543 Report malformed MCP search responses as provider failures https://github.com/mugar123/papertok/pull/543
+2026-11-20 #544 test: render React providers in a DOM (ENG-152) https://github.com/mugar123/papertok/pull/544
+2026-11-20 #546 Preserve search taxonomy on MCP paper lookups https://github.com/mugar123/papertok/pull/546
+2026-11-20 #538 fix(lists): an undo that changes nothing on screen is not a move (ENG-171) https://github.com/mugar123/papertok/pull/538
+2026-11-20 #547 fix(feed): say each feed wait once to a screen reader (ENG-177) https://github.com/mugar123/papertok/pull/547
+2026-11-20 #548 Label project budgets in search results https://github.com/mugar123/papertok/pull/548
+2026-11-20 #545 feat(help): add a Help page that says what each button and gesture does https://github.com/mugar123/papertok/pull/545
+2026-11-20 #549 Fix close reader help copy https://github.com/mugar123/papertok/pull/549
+2026-11-20 #541 feat(papers): follow the journal and institutions from About this paper (ENG-123) https://github.com/mugar123/papertok/pull/541
+2026-11-20 #550 test: require project details in amount assertions https://github.com/mugar123/papertok/pull/550
+2026-11-20 #551 test(feed): hold the clock in the early-arrival wait test (ENG-177) https://github.com/mugar123/papertok/pull/551
+2026-11-20 #552 fix(corpus): keep arXiv categories when a working paper becomes its journal article (ENG-205) https://github.com/mugar123/papertok/pull/552
+2026-11-20 #553 fix(corpus): keep an eprint's arXiv categories when a batch lists it after the working paper (ENG-206) https://github.com/mugar123/papertok/pull/553
+2026-11-20 #556 Keep the newest privacy notice version across devices https://github.com/mugar123/papertok/pull/556
+2026-11-20 #559 fix(institution): drop the mascot line from the university verification email https://github.com/mugar123/papertok/pull/559
+2026-11-20 #558 fix(hooks): run stop checks on Windows https://github.com/mugar123/papertok/pull/558
+2026-11-20 #554 fix(corpus): give a row its journal article's topics and type in any arrival order (ENG-165) https://github.com/mugar123/papertok/pull/554
+2026-11-20 #557 Keep study type stable across Library interactions https://github.com/mugar123/papertok/pull/557
+2026-11-20 #560 fix(privacy): show the notice once per account until 0.4 https://github.com/mugar123/papertok/pull/560
+2026-11-20 #561 Preserve Explorer editorial classification across cached pages (ENG-207) https://github.com/mugar123/papertok/pull/561
+2026-11-20 #562 refactor(corpus): one owner for whether a paper's categories come from arXiv https://github.com/mugar123/papertok/pull/562
+2026-11-21 #564 Report configuration readiness by Worker feature https://github.com/mugar123/papertok/pull/564
+2026-11-21 #567 Report source feed errors once per failed attempt https://github.com/mugar123/papertok/pull/567
+2026-11-21 #565 Distinguish manual retries in feed load analytics https://github.com/mugar123/papertok/pull/565
+2026-11-21 #563 Monitor production with daily smoke checks https://github.com/mugar123/papertok/pull/563
+2026-11-21 #572 Test interest mix and area preference rules on create, client values and Settings https://github.com/mugar123/papertok/pull/572
+2026-11-21 #566 fix: keep the app from crashing when readers translate the page with the browser https://github.com/mugar123/papertok/pull/566
+2026-11-21 #573 fix(paper): open readable paper links like /paper/arxiv:1706.03762 https://github.com/mugar123/papertok/pull/573
+2026-11-21 #574 fix(share): ask OpenAlex beside a slow arXiv on a shared paper page https://github.com/mugar123/papertok/pull/574
+2026-11-23 #575 feat(worker): delete abandoned author save receipts from the daily cron instead of Firestore TTL https://github.com/mugar123/papertok/pull/575
+2026-11-23 #576 fix: reject over-long paper keys instead of crashing https://github.com/mugar123/papertok/pull/576
+2026-11-23 #582 Add the public research conference calendar https://github.com/mugar123/papertok/pull/582
+2026-11-23 #578 Limit OpenAlex lookups by id per address, key IPv6 callers by /64 and keep the harvest's part of the day https://github.com/mugar123/papertok/pull/578
+2026-11-23 #579 Cap how many new papers one account can add to the store each day https://github.com/mugar123/papertok/pull/579
+2026-11-23 #580 Add a private Worker route for arXiv translation https://github.com/mugar123/papertok/pull/580
+2026-11-23 #581 Add the translation pilot to paper cards https://github.com/mugar123/papertok/pull/581
+2026-11-23 #586 Align translation controls with abstract text https://github.com/mugar123/papertok/pull/586
+2026-11-25 #613 Add full-paper translation to the Worker https://github.com/mugar123/papertok/pull/613
+2026-11-26 #630 fix(survey): ask each account once per version across devices, and only in production https://github.com/mugar123/papertok/pull/630
+2026-11-30 #636 feat(feed): For you learns from the reader's own publications once ORCID is connected https://github.com/mugar123/papertok/pull/636
+2026-12-06 #645 fix(ci): run the PR description check on pull_request https://github.com/mugar123/papertok/pull/645
+2026-12-06 #643 feat(search): open the paper a pasted arXiv link or id names https://github.com/mugar123/papertok/pull/643
+2026-12-06 #568 feat(profile): offer ORCID connection in the feed after a reader's first session https://github.com/mugar123/papertok/pull/568
+2026-12-06 #569 Limit Firestore writes from ORCID account changes https://github.com/mugar123/papertok/pull/569
+2026-12-06 #598 fix(email): expire the KV keys of a subscription unless the schedule renews them https://github.com/mugar123/papertok/pull/598
+2026-12-06 #627 Stream and cache Worker read-aloud audio https://github.com/mugar123/papertok/pull/627
+2026-12-06 #555 feat(email): add opt-in digest reminder consent https://github.com/mugar123/papertok/pull/555
+2026-12-06 #577 Add the opt-in route that starts the weekly email from a welcome yes https://github.com/mugar123/papertok/pull/577
+2026-12-06 #570 Start the weekly email from sign-up on the topics a new reader chose https://github.com/mugar123/papertok/pull/570
