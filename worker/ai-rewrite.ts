@@ -86,9 +86,10 @@ import {
 } from './nan-client.ts';
 import { extractPaperText, formatPaperTextForPrompt } from './paper-text.ts';
 import { DEGRADED_CACHE_SECONDS } from './provider-runtime.ts';
+import { unsupportedNumbers } from './rewrite-grounding.ts';
 
 // Bump when the prompt or output budget changes so cached rewrites use that policy.
-export const REWRITE_PROMPT_VERSION = 'paper-rewrite-v4';
+export const REWRITE_PROMPT_VERSION = 'paper-rewrite-v3';
 const DEFAULT_REWRITE_MODEL = 'gemini-3.5-flash';
 export const MAX_REQUEST_BYTES = 100_000;
 const MAX_SECTIONS = 14;
@@ -124,7 +125,6 @@ const REWRITE_LEVELS = {
     maxOutputTokens: 12_000,
     instruction: `Register: plain-language writing for a curious reader with no training in the field.
 - Replace jargon with ordinary language. When a technical term is unavoidable, define it in the same sentence.
-- Explain terms and units in words, using only what the document says. Do not add conversions, dates, names, or background facts the document does not state; when it gives none, keep the paper's own unit and describe what it measures.
 - Turn equations into prose: state the relationship they express and what changes when each factor changes, without reproducing the formula.
 - Keep every figure and magnitude from the results: they are the content, not decoration.
 - Short sentences. One idea per sentence.`,
@@ -920,6 +920,7 @@ function streamRewrite({ env, paper, level, language, meta, cacheKey, regenerate
     let rawAll = '';
     let closed = false;
     let cachedWrite = false;
+    let groundingResult: string[] | null = null;
     let refunded = false;
     // Which model is actually writing. `meta.model` went out before the first
     // request, so from the retry onwards it is the name of the model that was
@@ -1107,6 +1108,11 @@ function streamRewrite({ env, paper, level, language, meta, cacheKey, regenerate
         await send({ type: 'error', code, ...(finishReason ? { finishReason } : {}) });
       } else {
         const finish = cacheableFinish(finishReason, droppedSections);
+        // Grounding check (capstone experiment 2): numbers the rewrite states
+        // that the extracted text does not contain. Unknown when the model read
+        // the PDF itself: there is no text to check against.
+        const ungrounded = source?.text ? unsupportedNumbers(sections, source.text) : null;
+        groundingResult = ungrounded;
         // Where the reader's copy stops. Past the cap that is our cut rather than
         // the model's, whatever reason the model gave for its own.
         const stoppedBy = droppedSections > 0 ? 'SECTION_CAP' : finishReason;
@@ -1117,7 +1123,9 @@ function streamRewrite({ env, paper, level, language, meta, cacheKey, regenerate
         // A regenerate skipped the cache read, so the entry it would overwrite may
         // be complete. Only a complete result from the primary model is worth
         // replacing it with; the lighter model's text does not displace it.
-        cachedWrite = regenerate ? finish === 'complete' && !fellBack : finish !== null;
+        // A rewrite with numbers its source does not contain is not stored, so a
+        // shared copy is never served to every later reader for 30 days.
+        cachedWrite = (regenerate ? finish === 'complete' && !fellBack : finish !== null) && !ungrounded?.length;
         if (cachedWrite) {
           await writeCachedRewrite(env, cacheKey, {
             meta: fellBack ? { ...meta, model: activeModel } : meta,
@@ -1136,6 +1144,7 @@ function streamRewrite({ env, paper, level, language, meta, cacheKey, regenerate
           // rewrite that ends mid-sentence either way, and leaving that
           // undetectable is the whole failure this flag exists to end.
           ...(finish === 'complete' ? {} : { truncated: true, ...(stoppedBy ? { finishReason: stoppedBy } : {}) }),
+          ...(ungrounded === null ? { grounding: 'unchecked' } : { grounding: ungrounded.length ? 'flagged' : 'passed', ungroundedNumbers: ungrounded.slice(0, 20) }),
         });
       }
 
@@ -1155,6 +1164,8 @@ function streamRewrite({ env, paper, level, language, meta, cacheKey, regenerate
         pdfBytes,
         ...sourceFields(),
         kvHit: false,
+        grounding: groundingResult === null ? 'unchecked' : groundingResult.length ? 'flagged' : 'passed',
+        ungroundedNumbers: groundingResult?.slice(0, 20),
         upstreamStatus,
         refunded,
         // A rewrite that succeeded but was not stored is the truncation guard

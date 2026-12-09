@@ -1,0 +1,47 @@
+[
+  {
+    "id": "E3",
+    "variant": "exp1",
+    "checked": true,
+    "numbers": 2,
+    "distinct": 1,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "N1",
+    "variant": "exp1",
+    "checked": true,
+    "numbers": 84,
+    "distinct": 61,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "N1r2",
+    "variant": "exp1",
+    "checked": true,
+    "numbers": 94,
+    "distinct": 62,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "N1r4",
+    "variant": "exp1",
+    "checked": true,
+    "numbers": 111,
+    "distinct": 72,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "N3",
+    "variant": "exp1",
+    "checked": true,
+    "numbers": 285,
+    "distinct": 147,
+    "unsupported": [],
+    "contexts": {}
+  }
+]
