@@ -29,7 +29,7 @@
 </head>
 <body>
 
-<h1>PaperTok: “Read in plain words”</h1>
+<h1>PaperTok: the “AI summary” paper rewrite</h1>
 <div class="sub">TAC 376 Engineering AI Products · Capstone engineering memo · Pablo Presa Carrera · December 9, 2026</div>
 
 <div class="note"><b>Links.</b> Live app: <a href="https://papertok.app">papertok.app</a> ·
@@ -42,12 +42,17 @@ Baseline: tag <code>capstone-baseline</code> = commit <code>58fd84fe</code> (mai
 <p><b>Who built what.</b> PaperTok was created and is led by <b>Nicolás Muñoz García</b> (<a href="https://github.com/mugar123">mugar123</a>); Samuel Corsan and Bipo also contribute. I joined in October 2026. Since then I have authored <b>226 merged pull requests</b>, the most of any contributor by PR count (Nicolás 219; he also commits directly, about 1,590 commits overall). The full list is <code>capstone/evidence/pablo-merged-prs.txt</code>. Parts that matter here:
 the paper store and embedding ranking of the feed (most commits on <code>worker/paper-store.ts</code>; e.g. <a href="https://github.com/mugar123/papertok/pull/289">#289</a>, <a href="https://github.com/mugar123/papertok/pull/325">#325</a>, <a href="https://github.com/mugar123/papertok/pull/427">#427</a>, <a href="https://github.com/mugar123/papertok/pull/517">#517</a>);
 moving the AI routes to Anthropic's Claude (<a href="https://github.com/mugar123/papertok/pull/532">#532</a>; main author of <code>worker/anthropic-client.ts</code>);
-saved plain-words rewrites per reader (<a href="https://github.com/mugar123/papertok/pull/254">#254</a>).
+saved AI-summary rewrites per reader (<a href="https://github.com/mugar123/papertok/pull/254">#254</a>).
 The rewrite route itself (<code>worker/ai-rewrite.ts</code>) was mostly written by Nicolás and Samuel; this investigation is on that route, and the two experiments are mine.</p>
 
 <h2>Section 1 · The product</h2>
 <p><b>Who and what problem.</b> Students and early researchers, and curious readers outside a field, who find a paper in a personalized feed but cannot read it at their level. Abstracts are too compressed and the full text too dense. A summary is not enough: it describes the paper instead of letting the reader read it.</p>
-<p><b>User journey (works in production).</b> (1) A signed-in reader scrolls the For You feed, ranked to their interests. (2) They open a paper with an open PDF and tap <i>Read in plain words</i>, choosing Beginner, University or Researcher. (3) Sections stream in within seconds, following the paper's own headings, with highlighted findings, methods and caveats. (4) The rewrite is saved to the reader's history and cached for the next reader of the same paper and level. (5) Likes and saves feed back into the ranking of the next feed page.</p>
+<p><b>User journey (works in production).</b> (1) A signed-in reader scrolls the <i>For you</i> feed, ranked to their interests, with a reason on each card. (2) They tap <i>Read article</i> and switch to the <i>AI summary</i> tab, choosing Beginner, University or Researcher (default University). (3) Sections stream in within seconds, following the paper's own headings, with highlighted findings, methods and caveats; a counter shows the day's remaining uses (10). (4) The rewrite is saved to the reader's history and cached for the next reader of the same paper and level. (5) Likes and saves feed back into the ranking of the next feed page.
+In this memo, “the rewrite” means this AI summary: it rewrites the whole paper section by section rather than summarizing it.</p>
+<table style="border:none;margin:4px 0 8px"><tr>
+<td style="border:none;width:50%;padding:0 4px 0 0"><img src="evidence/live-feed.jpg" style="width:100%;border:1px solid #c9cfdc"><div class="small">Live, Dec 9 2026: a <i>For you</i> card with its reason (“Because you follow New York University”).</div></td>
+<td style="border:none;width:50%;padding:0 0 0 4px"><img src="evidence/live-ai-summary.jpg" style="width:100%;border:1px solid #c9cfdc"><div class="small">The same paper's <i>AI summary</i>, streaming at University level; 9/10 daily uses left after this one.</div></td>
+</tr></table>
 
 <p><b>Capability A: personalized retrieval with persistent state.</b> Each paper in the daily-harvested corpus is embedded once with Workers AI <code>@cf/qwen/qwen3-embedding-0.6b</code>. The first 256 of its 1,024 dimensions are kept as int8 in Cloudflare D1. A reader's feed page is ranked in the Worker by cosine similarity to the vectors of papers they liked or saved, minus a penalty for papers like the ones they dismissed. Recency (weight 0.15), a quality score (at most 0.02) and diversity re-ranking are added on top (<code>rankBySimilarity</code>, <code>worker/paper-store.ts</code>). There is no vector database: it is a brute-force cosine scan over a few thousand candidates per lane. The client keeps an interaction profile in Firestore per user ID (learned concepts, authors, follows, seen papers), which persists across sessions and devices.</p>
 <p><b>Capability B: grounded multi-step generation over the paper itself.</b> The <code>/ai/rewrite</code> route (diagram below):
@@ -80,7 +85,7 @@ The rewrite route itself (<code>worker/ai-rewrite.ts</code>) was mostly written 
   <text x="5" y="200" font-size="9" fill="#56607a">Logs: one “AI rewrite” JSON line per run (model, timings, text length, finish reason, refund, cache write). Capability A (feed ranking) shares the same Worker and D1 store.</text>
 </svg>
 
-<p><b>Access.</b> The app is public at papertok.app. Sign in with Google or GitHub; plain words appears on cards with an open PDF. In the interview I will demonstrate it live on my account, including a paper the interviewer chooses. To rerun the evaluation: clone the fork, check out <code>pablo/capstone-exp2</code>, <code>npm ci</code>, put an Anthropic key in <code>.dev.vars</code>, set a Cloudflare token with Workers AI access, and run <code>node capstone/run-rewrite.ts capstone/cases.json &lt;label&gt;</code>.
+<p><b>Access.</b> The app is public at papertok.app. Sign in with Google or GitHub, open a paper with “Read article”, then choose the <i>AI summary</i> tab; it is offered for papers with an open PDF. In the interview I will demonstrate it live on my account, including a paper the interviewer chooses. To rerun the evaluation: clone the fork, check out <code>pablo/capstone-exp2</code>, <code>npm ci</code>, put an Anthropic key in <code>.dev.vars</code>, set a Cloudflare token with Workers AI access, and run <code>node capstone/run-rewrite.ts capstone/cases.json &lt;label&gt;</code>.
 <b>Known limitations:</b> only open PDFs from three hosts. Paywalled papers are refused, and some open ones are unreachable (case E2). Each reader gets 10 rewrites a day. English output only. The feed's embedding ranking is not part of the eight test cases; I demonstrate it live instead.</p>
 
 <h2>Section 2 · The engineering investigation</h2>
@@ -184,7 +189,7 @@ These two layers gave the two experiments.</p>
 <p><b>Desirability.</b> Observed: the feature produces readable, structured rewrites that follow the paper rather than summarize it. Still an assumption: that readers prefer reading a rewritten paper over a summary, and that Beginner readers notice or care about unsourced glosses. I have no user study.
 <b>Feasibility</b> turned out harder than expected in the plumbing, not the model: PDF hosts, text extraction limits and silent fallbacks caused more failures than generation did.
 <b>Viability.</b> Measured cost with Opus 5.5 ($4 / $20 per million input / output tokens): <b>25 rewrites cost $6.04, mean $0.24</b>. A 155-page paper costs $0.51, mostly input. Thinking tokens are near zero at Beginner, which uses low effort. The 30-day shared cache is the main cost lever: a popular paper is generated once per level. At the global cap of 1,000 rewrites a day, the worst case is about $250 a day, which is not sustainable for a free student project. Options to investigate: Sonnet 5.5 at half the price, judged with the same harness; cheaper models for Beginner; or a premium tier for uncached rewrites.
-<b>Outcome metric:</b> the share of plain-words openings where the reader reaches the last section, or saves the paper or the rewrite, within the session. Reading to the end is what a summary cannot give; abandonment after section 1 would show the rewrite failed. Guardrail beside it: the weekly rate of rewrites the grounding check flags.</p>
+<b>Outcome metric:</b> the share of AI-summary openings where the reader reaches the last section, or saves the paper or the rewrite, within the session. Reading to the end is what a summary cannot give; abandonment after section 1 would show the rewrite failed. Guardrail beside it: the weekly rate of rewrites the grounding check flags.</p>
 
 <h2>Section 4 · Next steps</h2>
 <p><b>Priority: make grounding visible and safe to cache.</b> Fix the number parser (lists, ranges, derived arithmetic), then combine the v4 prompt with the check. Rewrites that are flagged, truncated or built from the PDF-only fallback should carry a visible notice for the reader and not be cached as complete. It matters because the cache turns one model slip into a month of identical errors for every reader. <b>Test:</b>
