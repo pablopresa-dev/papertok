@@ -1,0 +1,91 @@
+[
+  {
+    "id": "E1",
+    "variant": "exp2",
+    "checked": true,
+    "numbers": 66,
+    "distinct": 38,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "F1",
+    "variant": "exp2",
+    "checked": true,
+    "numbers": 16,
+    "distinct": 11,
+    "unsupported": [],
+    "contexts": {}
+  },
+  {
+    "id": "N1",
+    "variant": "exp2",
+    "checked": true,
+    "numbers": 94,
+    "distinct": 67,
+    "unsupported": [
+      "230",
+      "570",
+      "3.26",
+      "1980"
+    ],
+    "contexts": {
+      "230": "y a fluke is. The source is about 410 megaparsecs away. The range is 230 to 570. A megaparsec is about 3.26 million lig",
+      "570": "ke is. The source is about 410 megaparsecs away. The range is 230 to 570. A megaparsec is about 3.26 million light-year",
+      "1980": "ging black holes. But no merger had ever been seen. In the 1970s and 1980s, a pair of orbiting dead stars called PSR B1",
+      "3.26": " 410 megaparsecs away. The range is 230 to 570. A megaparsec is about 3.26 million light-years. The starting black holes"
+    }
+  },
+  {
+    "id": "N1r2",
+    "variant": "exp2",
+    "checked": true,
+    "numbers": 92,
+    "distinct": 62,
+    "unsupported": [
+      "3.26"
+    ],
+    "contexts": {
+      "3.26": "rsecs away, with a range of $-180$ to $+160$. One megaparsec is about 3.26 million light-years. The two black holes weig"
+    }
+  },
+  {
+    "id": "N1r4",
+    "variant": "exp2",
+    "checked": true,
+    "numbers": 87,
+    "distinct": 64,
+    "unsupported": [
+      "230",
+      "570",
+      "3.26"
+    ],
+    "contexts": {
+      "230": "3000 years. The source is about 410 megaparsecs away, with a range of 230 to 570. A megaparsec is about 3.26 million lig",
+      "570": "ars. The source is about 410 megaparsecs away, with a range of 230 to 570. A megaparsec is about 3.26 million light-year",
+      "3.26": "0 megaparsecs away, with a range of 230 to 570. A megaparsec is about 3.26 million light-years. The two black holes weig"
+    }
+  },
+  {
+    "id": "N2",
+    "variant": "exp2",
+    "checked": true,
+    "numbers": 208,
+    "distinct": 100,
+    "unsupported": [
+      "200400600800"
+    ],
+    "contexts": {
+      "200400600800": " adds about 1 point of mAP@.5. Multi-scale testing on scales $s \\in \\{200400600800,1000\\}$ adds over 2 points; multi-sca"
+    }
+  },
+  {
+    "id": "N3",
+    "variant": "exp2",
+    "checked": true,
+    "numbers": 284,
+    "distinct": 147,
+    "unsupported": [],
+    "contexts": {}
+  }
+]

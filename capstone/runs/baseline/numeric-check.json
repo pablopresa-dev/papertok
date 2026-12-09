@@ -1,15 +1,31 @@
 [
   {
-    "id": "N1r4",
+    "id": "N1r3",
     "variant": "baseline",
     "checked": true,
-    "numbers": 86,
-    "distinct": 68,
+    "numbers": 83,
+    "distinct": 60,
     "unsupported": [
-      "3.26"
+      "1.0",
+      "5.1",
+      "0.09",
+      "6.9",
+      "4.6",
+      "4.4",
+      "0.67",
+      "0.7",
+      "3.6"
     ],
     "contexts": {
-      "3.26": "parsecs away, with a range of $-180$ to $+160$. A megaparsec is about 3.26 million light-years. This distance correspond"
+      "1.0": "ength, called strain (how much it stretched and squeezed space), was $1.0 \\times 10^{-21}$. It matches what Einstein's g",
+      "5.1": "ong is expected less than once in 203000 years, a significance above $5.1\\sigma$. The source is about 410 megaparsecs aw",
+      "0.09": "\\sigma$. The source is about 410 megaparsecs away, with a redshift of 0.09. The two black holes had masses of about 36 a",
+      "6.9": "ngest event in each detector. It reached Livingston first and Hanford 6.9 milliseconds later. Only the two LIGO detecto",
+      "4.6": "strongest event. Its false alarm rate was below 1 in 22500 years, or $4.6\\sigma$. Without the shape filter, the rate was",
+      "4.4": "6\\sigma$. Without the shape filter, the rate was 1 in 8400 years, or $4.4\\sigma$. The second search compared the data t",
+      "0.67": "es of 36 and 29 solar masses, a final mass of 62, and a final spin of 0.67. The larger black hole spins at less than 0.7",
+      "0.7": "2, and a final spin of 0.67. The larger black hole spins at less than 0.7. The peak power was $3.6 \\times 10^{56}$ erg p",
+      "3.6": "67. The larger black hole spins at less than 0.7. The peak power was $3.6 \\times 10^{56}$ erg per second. Three checks "
     }
   }
 ]
