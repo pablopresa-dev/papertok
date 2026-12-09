@@ -66,7 +66,7 @@ async function workersAI() {
   } catch (error) {
     // Fail loudly: a run without the binding silently takes the product's
     // send-the-whole-PDF fallback (found in run N1r3 on 2026-12-09).
-    throw new Error(`Workers AI proxy unavailable: ${(error as Error).message}`);
+    throw new Error(`Workers AI proxy unavailable: ${(error as Error).message}`, { cause: error });
   }
 }
 
