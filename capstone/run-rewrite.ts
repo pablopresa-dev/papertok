@@ -81,6 +81,8 @@ export function numbersIn(text: string) {
     .map(match => match[0].replace(/,/g, ''));
 }
 
+const sharedKv = new Map<string, string>();
+
 async function runCase(testCase: Case, ai: unknown) {
   const runId = `${variant}-${testCase.id}-${new Date().toISOString().replace(/[:.]/g, '-')}`;
   const trace: Record<string, unknown> = {
@@ -92,7 +94,8 @@ async function runCase(testCase: Case, ai: unknown) {
   const modelCalls: Array<Record<string, unknown>> = [];
   const productLogs: unknown[] = [];
   const ledger = { reserve: 0, release: 0 };
-  const kv = new Map<string, string>();
+  // CAPSTONE_SHARED_KV keeps the cache across the cases of one process (repeat-request probe).
+  const kv = process.env.CAPSTONE_SHARED_KV ? sharedKv : new Map<string, string>();
   let pdfBytesForCheck: Uint8Array | null = null;
 
   const originalFetch = globalThis.fetch;

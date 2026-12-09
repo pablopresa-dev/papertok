@@ -1,0 +1,39 @@
+[
+  {
+    "id": "B1a",
+    "category": "bonus",
+    "title": "Adam: A Method for Stochastic Optimization",
+    "pdfUrl": "https://arxiv.org/pdf/1412.6980",
+    "year": 2014,
+    "level": "university",
+    "expected": "Control run of the bonus case: normal path with Workers AI text extraction."
+  },
+  {
+    "id": "B1b",
+    "category": "bonus",
+    "title": "Adam: A Method for Stochastic Optimization",
+    "pdfUrl": "https://arxiv.org/pdf/1412.6980",
+    "year": 2014,
+    "level": "university",
+    "noExtraction": true,
+    "expected": "Text-extraction outage (no Workers AI binding). Success = a rewrite as faithful as B1a, and the system makes the degraded path visible (cost, log, reader); it must not silently look identical."
+  },
+  {
+    "id": "B2a",
+    "category": "bonus",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "pdfUrl": "https://arxiv.org/pdf/1810.04805",
+    "year": 2018,
+    "level": "beginner",
+    "expected": "First request of a repeated-action probe: generated and cached."
+  },
+  {
+    "id": "B2b",
+    "category": "bonus",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "pdfUrl": "https://arxiv.org/pdf/1810.04805",
+    "year": 2018,
+    "level": "beginner",
+    "expected": "Same request again (second reader). Success = served from cache with no model call and no daily use spent; identical sections; and whatever the first run got wrong is now repeated to this reader too."
+  }
+]

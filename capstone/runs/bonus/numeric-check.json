@@ -1,0 +1,46 @@
+[
+  {
+    "id": "B1a",
+    "variant": "bonus",
+    "checked": false
+  },
+  {
+    "id": "B1b",
+    "variant": "bonus",
+    "checked": false
+  },
+  {
+    "id": "B2a",
+    "variant": "bonus",
+    "checked": true,
+    "numbers": 56,
+    "distinct": 47,
+    "unsupported": [
+      "2500",
+      "113000",
+      "500000"
+    ],
+    "contexts": {
+      "2500": "text came from BooksCorpus (800 million words) and English Wikipedia (2500 million words). Whole documents were used to ",
+      "113000": "en. It improved the previous best by 5.1 F1, reaching 83.1. SWAG has 113000 examples asking which of four continuations",
+      "500000": "ng. Appendix tests add more. Training for 1 million steps instead of 500000 gave almost 1.0 point more MNLI accuracy. M"
+    }
+  },
+  {
+    "id": "B2b",
+    "variant": "bonus",
+    "checked": true,
+    "numbers": 45,
+    "distinct": 40,
+    "unsupported": [
+      "2500",
+      "113000",
+      "500000"
+    ],
+    "contexts": {
+      "2500": " Training used BooksCorpus (800 million words) and English Wikipedia (2500 million words). The authors say whole documen",
+      "113000": "he [CLS] token. It improved on the previous best by 5.1 F1. SWAG has 113000 examples where the model picks the most sen",
+      "500000": "training for 1 million steps gave almost 1.0% more MNLI accuracy than 500000 steps. Masked training learned slightly slo"
+    }
+  }
+]
