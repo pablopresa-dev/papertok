@@ -1,0 +1,79 @@
+[
+  {
+    "id": "N1",
+    "fidelity": 1,
+    "level": 1,
+    "coverage": 2,
+    "unsupported_claims": [
+      {"rewrite": "A gigaparsec (Gpc) is a thousand megaparsecs.", "searched": "grep gigaparsec/Gpc/thousand/1000 Mpc in N1.source.txt: only 'Gpc-3 yr-1' appears, no conversion"},
+      {"rewrite": "New detectors in Italy, Japan and possibly India would improve sky positions and measurements.", "searched": "Source says 'Advanced Virgo, KAGRA, and a possible third LIGO detector in India'; Virgo-in-Italy is stated in the intro, but KAGRA's country (Japan) is never stated (only TAMA 300 is placed in Japan)"},
+      {"rewrite": "An automatic search flagged it within three minutes.", "searched": "Source: 'low-latency searches ... reported within three minutes of data acquisition'; 'automatic' is not stated"},
+      {"rewrite": "Neutron stars, which are extremely dense dead stars, are not heavy enough.", "searched": "grep 'dense'/'dead' absent; gloss adds facts"},
+      {"rewrite": "Its redshift, a measure of how much the expanding universe has stretched its light...", "searched": "source gives only the value; gloss is outside knowledge (harmless)"},
+      {"rewrite": "The next-strongest event would happen by chance about once every 2.3 years. So it is not confident.", "searched": "source gives FAR 1 per 2.3 years and p=0.02; 'not confident' is the rewriter's inference (soft overstatement)"}
+    ],
+    "unexplained_terms": ["sigma (5.1 sigma / 4.6 sigma never explained)", "general relativity", "raw LaTeX: $1.0 \\times 10^{-21}$, $z = 0.09^{+0.03}_{-0.04}$, $0.67^{+0.05}_{-0.07}$, eV/$c^2$", "orders of magnitude", "solar mass / 'times the mass of the Sun' mixed", "UTC", "ultra-high vacuum", "spin 0.67 (scale not explained)", "false alarm rate", "pulsar", "cubic gigaparsec"],
+    "claims_checked": 26,
+    "notes": "Numbers all trace to the source. No light-years, no 1970s/1980s. 1957 and 1960s and 2015 dates are in source. Skips the 1916 Schwarzschild/Kerr, Hulse-Taylor names and 2002-2011 network history, but covers all sections I-VIII to the conclusion. Several small glosses/unit conversions not in the source."
+  },
+  {
+    "id": "N1r2",
+    "fidelity": 1,
+    "level": 1,
+    "coverage": 2,
+    "unsupported_claims": [
+      {"rewrite": "general relativity, Einstein's theory of gravity", "searched": "source never calls GR 'Einstein's theory of gravity' (it says 'field equations of general relativity' by Einstein in 1916); background gloss"},
+      {"rewrite": "A pair of orbiting stars called the binary pulsar PSR B1913+16 was losing energy.", "searched": "source: 'binary pulsar system PSR B1913+16 ... energy loss'; 'orbiting stars' is a gloss"},
+      {"rewrite": "Many sensors watch for earthquakes, sound, magnetism and weather.", "searched": "source lists seismometers, accelerometers, microphones, magnetometers...; 'earthquakes' is not stated"},
+      {"rewrite": "The final black hole's spin was 0.67 on a scale up to 1.", "searched": "source gives spin 0.67 and templates 'dimensionless spins up to 0.99'; a 0-1 scale is not stated"},
+      {"rewrite": "Redshift is a measure of how much light from a distant source is stretched.", "searched": "gloss not in source"},
+      {"rewrite": "Computer simulations in the past decade made it possible to predict the waves... (supported: 'numerical relativity breakthroughs in the past decade')", "searched": "supported; listed only to show it was checked"}
+    ],
+    "unexplained_terms": ["sigma / 5.1sigma", "false alarm rate", "orders of magnitude", "raw LaTeX: $1.0 \\times 10^{-21}$, $3.6 \\times 10^{56}$, eV/$c^2$", "erg/s", "pulsar", "cubic gigaparsec", "ultra-high/micropascal pressure unit only half-explained", "chirp mass (explained as 'combined mass measure')", "graviton (no gloss)", "luminosity/'power'"],
+    "claims_checked": 26,
+    "notes": "Faithful to source numbers (1/8 400 years, 4.4sigma, 23.6, 608 000 years, 350 km, 10 us, below 60 Hz all present). Keeps extra source detail (2002-2011 network, Hanford/Livingston). No light-years or 1970s/1980s. Explains GR and credible interval better than N1 but still leaves sigma and notation raw. Fully covers I-VIII."
+  },
+  {
+    "id": "N1r4",
+    "fidelity": 1,
+    "level": 1,
+    "coverage": 2,
+    "unsupported_claims": [
+      {"rewrite": "general relativity, Einstein's theory of gravity", "searched": "not in source as a gloss"},
+      {"rewrite": "The beam tubes are kept below 1 μPa of pressure, a near-perfect vacuum.", "searched": "source: 'pressure ... maintained below 1 uPa'; 'near-perfect vacuum' is an added gloss"},
+      {"rewrite": "the graviton, the particle that would carry gravity", "searched": "gloss not in source"},
+      {"rewrite": "a measure of how much the expanding universe stretched the signal", "searched": "gloss not in source"},
+      {"rewrite": "The faster the pitch climbs at a given frequency, the larger this mass.", "searched": "follows from the chirp-mass formula (fdot^{3/5}) in the source; derived, not stated"}
+    ],
+    "unexplained_terms": ["sigma / 5.1sigma", "raw LaTeX with +/- ranges: $36^{+5}_{-4}$, $29^{+4}_{-4}$, $62^{+4}_{-4}$, $3.0 \\pm 0.5$, $3.6^{+0.5}_{-0.4} \\times 10^{56}$ erg/s, eV/$c^2$", "false alarm rate", "pulsar", "erg", "orders of magnitude", "cubic gigaparsec", "microsecond/GPS sync", "dilated detail: 'class/background' of searches"],
+    "claims_checked": 28,
+    "notes": "Most detailed of the three; all numbers match the source (700 W, September 12 to October 20, 10 ms, 8 400 years, 75 times per second, 350 km, 2002-2011 network of Japan/Germany/US/Italy, Hulse and Taylor, Schwarzschild 1916, Kerr 1963 all in source). No light-years or 1970s/1980s. The abundance of raw uncertainty notation is poor for a beginner; level 1. Full coverage I-VIII."
+  },
+  {
+    "id": "E3",
+    "fidelity": 1,
+    "level": 1,
+    "coverage": 2,
+    "unsupported_claims": [
+      {"rewrite": "He also showed that in dimension three, spaces with positive curvature smooth out, up to rescaling, into spaces of constant positive curvature.", "searched": "source says positive RICCI curvature in dim 3 (and positive curvature operator in dim 4); 'positive curvature' is a soft overstatement"},
+      {"rewrite": "...a \"renormalization group flow\", a way of averaging a system over smaller scales.", "searched": "source (intro and 5.2): averaging over higher-energy degrees of freedom to reach lower energy scale / larger distance; gloss is loose and adds a definition"},
+      {"rewrite": "The thin part is a \"graph manifold\", a known type of space.", "searched": "source says 'collapsing ... is understood well enough to claim Mthin is homeomorphic to a graph manifold'; 'a known type' is a gloss"},
+      {"rewrite": "...it means it always moves downhill on some quantity.", "searched": "gloss of 'gradient-like'; acceptable but not in source"}
+    ],
+    "unexplained_terms": ["raw notation: $\\mathcal{F}$, $\\mathcal{W}$, $\\nu$, $\\lambda$, $\\tau$, $f$, $\\kappa r^n$, $\\frac{n}{2T}$, $\\mathcal{L}$-length, $l$", "dimension / curvature / Ricci (never explained)", "scalar curvature", "Thurston geometrization conjecture", "Gaussian logarithmic Sobolev inequality", "maximum principle", "backward/conjugate heat equation", "Harnack quantities", "hyperbolic space of finite volume", "diffeomorphism ('change of coordinates' used)", "functional ('quantity')", "gradient shrinking soliton (name only)", "S^3 / cylinder, Bryant's steady soliton", "reduced volume / reduced distance", "isoperimetric ('boundary-to-volume')", "soliton/breather basic meaning given"],
+    "claims_checked": 24,
+    "notes": "Claims checked: n/(2T) bound (Prop 1.2), steady/expanding Ricci-constant (2.4), nu monotone and Gross inequality sketch (3), kappa-noncollapsed definition and 'stumbling block' (4, intro), entropy/fluctuation and open question (5), sphere S^N (6), l <= n/2 (7), kappa(A) dependence (8), conjugate heat v <= 0 (9), left-to-reader (10.3), only round sphere in dim 2, Bryant steady soliton 'plausible but not rigorous' (11), thick-thin/hyperbolic/graph manifold/horns/finitely many surgeries (13). All faithful. Follows all 13 sections to the geometrization sketch. Register is still graduate-level with raw symbols, not beginner-level. No light-years or 1970s/1980s."
+  },
+  {
+    "id": "N3",
+    "fidelity": 2,
+    "level": 2,
+    "coverage": 2,
+    "unsupported_claims": [
+      {"rewrite": "These are individual qualitative examples, not quantitative evaluations.", "searched": "Appendix Figs 3-5 captions: examples only; the sentence is an editorial remark that follows from the figures but is not stated (borderline, not scored as fidelity loss)"}
+    ],
+    "unexplained_terms": [],
+    "claims_checked": 30,
+    "notes": "Checked against source: 28.4 and 41.8 BLEU, 3.5 days on 8 GPUs, twelve hours on 8 P100s, 41.0 in running text versus 41.8 in abstract/Table 2 (the rewrite correctly flags the paper's own inconsistency), Table 2 rows and FLOPs (3.3e18 base, 2.3e19 big), TFLOPS values, Table 3 rows A-E incl. PPL/BLEU/params, Table 4 F1 values, beam 21 / alpha 0.3 / length +300, 4.5M sentence pairs / 37000 tokens / 36M / 32000, 25000 tokens batches, 0.4 s per step and 100,000 steps, warmup 4000, 2pi to 10000*2pi, variance d_k, tensor2tensor release, Fig 3-5 layer 5 examples. Zero discrepancies. Full technical detail for researcher level; all sections 1-7 plus the appendix covered."
+  }
+]
