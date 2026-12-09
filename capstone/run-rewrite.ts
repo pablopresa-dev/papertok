@@ -64,8 +64,9 @@ async function workersAI() {
     const proxy = await getPlatformProxy({ configPath: path.join(ROOT, 'wrangler.toml'), remoteBindings: true } as never);
     return { ai: (proxy.env as Record<string, unknown>).AI as never, dispose: () => proxy.dispose() };
   } catch (error) {
-    console.error('Workers AI proxy unavailable:', (error as Error).message);
-    return { ai: undefined, dispose: async () => {} };
+    // Fail loudly: a run without the binding silently takes the product's
+    // send-the-whole-PDF fallback (found in run N1r3 on 2026-12-09).
+    throw new Error(`Workers AI proxy unavailable: ${(error as Error).message}`);
   }
 }
 

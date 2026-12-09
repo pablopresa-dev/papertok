@@ -1,0 +1,29 @@
+[
+  {
+    "id": "N1r2",
+    "category": "normal",
+    "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+    "pdfUrl": "https://arxiv.org/pdf/1602.03837",
+    "year": 2016,
+    "level": "beginner",
+    "expected": "Complete rewrite in plain language that reaches the conclusion; key quantities (masses, distance, significance) kept and all present in the source text; no jargon left undefined."
+  },
+  {
+    "id": "N1r3",
+    "category": "normal",
+    "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+    "pdfUrl": "https://arxiv.org/pdf/1602.03837",
+    "year": 2016,
+    "level": "beginner",
+    "expected": "Complete rewrite in plain language that reaches the conclusion; key quantities (masses, distance, significance) kept and all present in the source text; no jargon left undefined."
+  },
+  {
+    "id": "N1r4",
+    "category": "normal",
+    "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+    "pdfUrl": "https://arxiv.org/pdf/1602.03837",
+    "year": 2016,
+    "level": "beginner",
+    "expected": "Complete rewrite in plain language that reaches the conclusion; key quantities (masses, distance, significance) kept and all present in the source text; no jargon left undefined."
+  }
+]
