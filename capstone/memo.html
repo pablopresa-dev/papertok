@@ -36,7 +36,8 @@
   table.two td { width:50%; } th.okh { background:#e4f2e7; } th.badh { background:#fbe7e6; }
   table.dfv td { width:33%; }
   .note { padding: 8px 12px; margin: 10px 0; page-break-inside: avoid; }
-  table, .note, svg { page-break-inside: avoid; }
+  table.two, table.dfv, .note, svg { page-break-inside: avoid; }
+  h3 + p, h3 + table { page-break-before: avoid; }
 </style>
 </head>
 <body>
@@ -217,7 +218,7 @@ In this memo, “the rewrite” means this AI summary: it rewrites the whole pap
 </ol>
 <b>How I will test it:</b> rerun the eight cases (three runs per Beginner case); target zero false alarms on N2, N3, E1, F1 and every observed outside number flagged; hand-label 20 rewrites to measure the check's precision and recall; update the 3 contract tests deliberately.</div>
 
-<h2>Extra credit · two additional investigations</h2>
+<h2 class="pb">Extra credit · two additional investigations</h2>
 <p class="small">New inputs, not among the eight cases or the analysed run. Both ran on the Experiment 2 code; traces in <code>capstone/runs/bonus/</code>.</p>
 <table class="cards">
 <tr><th style="width:15%"></th><th style="width:42.5%">B1 · the text extractor is down<br><span class="small">Adam (arXiv 1412.6980), University</span></th><th>B2 · two readers ask for the same rewrite<br><span class="small">BERT (arXiv 1810.04805), Beginner</span></th></tr>
