@@ -7,7 +7,7 @@
   @page { size: Letter; margin: 16mm 15mm 16mm 15mm; }
   body { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1d2230; }
   h1 { font-size: 20pt; margin: 0 0 2px; }
-  h2 { font-size: 15pt; margin: 26px 0 8px; color:#1f3b73; border-bottom: 1.5px solid #c9cfdc; padding-bottom: 2px; page-break-after: avoid; }
+  h2 { font-size: 15pt; margin: 18px 0 6px; color:#1f3b73; border-bottom: 1.5px solid #c9cfdc; padding-bottom: 2px; page-break-after: avoid; }
   h3 { font-size: 12pt; margin: 16px 0 6px; page-break-after: avoid; }
   p { margin: 6px 0 9px; }
   .sub { color: #56607a; margin-bottom: 8px; }
@@ -63,21 +63,12 @@ The rewrite route itself (<code>worker/ai-rewrite.ts</code>) was mostly written 
 <p><b>User journey (works in production).</b> (1) A signed-in reader scrolls the <i>For you</i> feed, ranked to their interests, with a reason on each card. (2) They tap <i>Read article</i> and switch to the <i>AI summary</i> tab, choosing Beginner, University or Researcher (default University). (3) Sections stream in within seconds, following the paper's own headings, with highlighted findings, methods and caveats; a counter shows the day's remaining uses (10). (4) The rewrite is saved to the reader's history and cached for the next reader of the same paper and level. (5) Likes and saves feed back into the ranking of the next feed page.
 In this memo, “the rewrite” means this AI summary: it rewrites the whole paper section by section rather than summarizing it.</p>
 <table style="border:none;margin:4px 0 8px"><tr>
-<td style="border:none;width:50%;padding:0 4px 0 0"><img src="evidence/live-feed.jpg" style="width:100%;max-height:190px;object-fit:cover;object-position:top;border:1px solid #c9cfdc"><div class="small">Live, Dec 9 2026: a <i>For you</i> card with its reason (“Because you follow New York University”).</div></td>
-<td style="border:none;width:50%;padding:0 0 0 4px"><img src="evidence/live-ai-summary.jpg" style="width:100%;max-height:190px;object-fit:cover;object-position:top;border:1px solid #c9cfdc"><div class="small">The same paper's <i>AI summary</i>, streaming at University level; 9/10 daily uses left after this one.</div></td>
+<td style="border:none;width:50%;padding:0 4px 0 0"><img src="evidence/live-feed.jpg" style="width:100%;max-height:150px;object-fit:cover;object-position:top;border:1px solid #c9cfdc"><div class="small">Live, Dec 9 2026: a <i>For you</i> card with its reason (“Because you follow New York University”).</div></td>
+<td style="border:none;width:50%;padding:0 0 0 4px"><img src="evidence/live-ai-summary.jpg" style="width:100%;max-height:150px;object-fit:cover;object-position:top;border:1px solid #c9cfdc"><div class="small">The same paper's <i>AI summary</i>, streaming at University level; 9/10 daily uses left after this one.</div></td>
 </tr></table>
 
 <p><b>Capability A: personalized retrieval with persistent state.</b> Each paper in the daily-harvested corpus is embedded once with Workers AI <code>@cf/qwen/qwen3-embedding-0.6b</code>. The first 256 of its 1,024 dimensions are kept as int8 in Cloudflare D1. A reader's feed page is ranked in the Worker by cosine similarity to the vectors of papers they liked or saved, minus a penalty for papers like the ones they dismissed. Recency (weight 0.15), a quality score (at most 0.02) and diversity re-ranking are added on top (<code>rankBySimilarity</code>, <code>worker/paper-store.ts</code>). There is no vector database: it is an exact cosine scan over a few thousand candidates per lane, already filtered by the reader's topics and a 90-day window. The corpus held about 459,000 papers on Nov 30, 2026; at 256 bytes per vector that is about 118 MB instead of 1.9 GB. The client keeps an interaction profile in Firestore per user ID (learned concepts, authors, follows, seen papers), which persists across sessions and devices.</p>
-<p><b>Capability B: grounded multi-step generation over the paper itself.</b> The <code>/ai/rewrite</code> route (diagram below):
-<ol style="margin:2px 0 6px 18px;padding:0">
-<li>It refuses to run from an abstract (<code>AI_REWRITE_NEEDS_FULL_TEXT</code>).</li>
-<li>It downloads the PDF from an allow-listed open host (arXiv, Europe PMC, PMC).</li>
-<li>It extracts the text with Workers AI <code>toMarkdown</code>, capped at 300,000 characters, and tells the model when the text was cut.</li>
-<li>It sends a fixed system prompt ("use only the attached document"), a level-specific instruction and the text inside <code>&lt;paper&gt;</code> tags to <b>Claude Opus 5.5</b>, with no retries in the SDK.</li>
-<li>It parses the streamed JSON Lines into sections, salvaging malformed output, and forwards each section to the reader as soon as it closes.</li>
-<li>It caches a complete result for 30 days in KV, under a key that includes the prompt version and the model.</li>
-<li>It reserves one of the reader's 10 daily uses before the call and refunds it on any provider or download failure.</li>
-</ol></p>
+<p><b>Capability B: grounded multi-step generation over the paper itself.</b> The <code>/ai/rewrite</code> route refuses to work from an abstract, downloads the open PDF (arXiv, Europe PMC, PMC), extracts its text (capped at 300,000 characters, and the model is told when it was cut), and sends a fixed “use only the attached document” system prompt plus a level instruction to <b>Claude Opus 5.5</b>. It streams the sections to the reader as they close, caches a complete result for 30 days, and reserves one of the reader's 10 daily uses, refunded on any failure.</p></p>
 
 <svg viewBox="0 0 760 210" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#56607a"/></marker></defs>
@@ -218,7 +209,7 @@ In this memo, “the rewrite” means this AI summary: it rewrites the whole pap
 </ol>
 <b>How I will test it:</b> rerun the eight cases (three runs per Beginner case); target zero false alarms on N2, N3, E1, F1 and every observed outside number flagged; hand-label 20 rewrites to measure the check's precision and recall; update the 3 contract tests deliberately.</div>
 
-<h2 class="pb">Extra credit · two additional investigations</h2>
+<h2>Extra credit · two additional investigations</h2>
 <p class="small">New inputs, not among the eight cases or the analysed run. Both ran on the Experiment 2 code; traces in <code>capstone/runs/bonus/</code>.</p>
 <table class="cards">
 <tr><th style="width:15%"></th><th style="width:42.5%">B1 · the text extractor is down<br><span class="small">Adam (arXiv 1412.6980), University</span></th><th>B2 · two readers ask for the same rewrite<br><span class="small">BERT (arXiv 1810.04805), Beginner</span></th></tr>
