@@ -5,15 +5,15 @@
 <title>PaperTok – TAC 376 Capstone Engineering Memo – Pablo Presa Carrera</title>
 <style>
   @page { size: Letter; margin: 16mm 15mm 16mm 15mm; }
-  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.2pt; line-height: 1.38; color: #1d2230; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1d2230; }
   h1 { font-size: 20pt; margin: 0 0 2px; }
-  h2 { font-size: 13.5pt; margin: 18px 0 6px; border-bottom: 1.5px solid #c9cfdc; padding-bottom: 2px; page-break-after: avoid; }
-  h3 { font-size: 11pt; margin: 12px 0 4px; page-break-after: avoid; }
-  p { margin: 4px 0 6px; }
+  h2 { font-size: 15pt; margin: 26px 0 8px; color:#1f3b73; border-bottom: 1.5px solid #c9cfdc; padding-bottom: 2px; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 16px 0 6px; page-break-after: avoid; }
+  p { margin: 6px 0 9px; }
   .sub { color: #56607a; margin-bottom: 8px; }
-  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 8.8pt; page-break-inside: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.6pt; page-break-inside: auto; }
   tr { page-break-inside: avoid; }
-  th, td { border: 1px solid #c9cfdc; padding: 3px 5px; vertical-align: top; text-align: left; }
+  th, td { border: 1px solid #c9cfdc; padding: 5px 7px; vertical-align: top; text-align: left; }
   th { background: #eef1f7; }
   code, pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; }
   pre { background: #f5f6f9; border: 1px solid #dfe3ec; padding: 6px 8px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 8px; page-break-inside: avoid; }
@@ -22,9 +22,21 @@
   .mixed { color: #8a5a00; font-weight: 600; }
   .note { background: #f6f7fb; border-left: 3px solid #7b88a8; padding: 5px 9px; margin: 6px 0 8px; }
   ul { margin: 3px 0 6px 18px; padding: 0; } li { margin: 1px 0; }
-  .small { font-size: 8.6pt; color: #4b5470; }
+  .small { font-size: 9pt; color: #4b5470; }
   svg text { font-family: "Segoe UI", Arial, sans-serif; }
   .pb { page-break-before: always; }
+
+  .stats { display:flex; gap:8px; margin:8px 0 10px; page-break-inside:avoid; }
+  .stats div { flex:1; background:#eef1f7; border-radius:8px; padding:7px 9px; text-align:center; }
+  .stats b { display:block; font-size:14pt; color:#1f3b73; }
+  .stats span { font-size:8.8pt; color:#4b5470; line-height:1.25; display:block; }
+  table.cards td, table.cards th { font-size:9.8pt; }
+  table.cards tr { page-break-inside: avoid; }
+  td.decision { background:#f3f7ef; }
+  table.two td { width:50%; } th.okh { background:#e4f2e7; } th.badh { background:#fbe7e6; }
+  table.dfv td { width:33%; }
+  .note { padding: 8px 12px; margin: 10px 0; page-break-inside: avoid; }
+  table, .note, svg { page-break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -38,7 +50,7 @@ Evaluation branch with harness, cases, every trace and both experiments: <a href
 Baseline: tag <code>capstone-baseline</code> = commit <code>58fd84fe</code> (main on Dec 9, 2026). No credentials appear in this memo, the traces or the repository.</div>
 
 <h3>Change of project, and authorship</h3>
-<p><b>Pivot.</b> My approved proposal was <i>Ticket Layer</i>, an MCP tool layer to compare resale tickets across providers. I did not build it. Looking closer, existing tools already compare ticket prices, so it offered little that was new, and I was not motivated to build something without a differential value. I was already building PaperTok every day as part of its team, a product I care about, much further along and with two real AI capabilities in production. Studying it here meant applying the course to work I would continue anyway, and to a product with real users. What I learned: choose a capstone where the evaluation changes decisions you will actually make.</p>
+<p><b>Pivot.</b> My approved proposal was <i>Ticket Layer</i>, an MCP tool layer to compare resale tickets across providers. I did not build it. Looking closer, existing tools already compare ticket prices, so it offered little that was new, and I was not motivated to build something without a differential value. I was already building PaperTok every day as part of its team, a product I care about, much further along and with two real AI capabilities in production. The instructor approved the switch by email. Studying it here meant applying the course to work I would continue anyway, and to a product with real users. What I learned: choose a capstone where the evaluation changes decisions you will actually make.</p>
 <p><b>Who built what.</b> PaperTok was created and is led by <b>Nicolás Muñoz García</b> (<a href="https://github.com/mugar123">mugar123</a>); Samuel Corsan and Bipo also contribute. I joined in October 2026. Since then I have authored <b>226 merged pull requests</b>, which makes me one of the two most active contributors (Nicolás has 219 merged PRs and also commits directly, about 1,590 commits overall). The full list is <code>capstone/evidence/pablo-merged-prs.txt</code>. Parts that matter here:
 the paper store and embedding ranking of the feed (most commits on <code>worker/paper-store.ts</code>; e.g. <a href="https://github.com/mugar123/papertok/pull/289">#289</a>, <a href="https://github.com/mugar123/papertok/pull/325">#325</a>, <a href="https://github.com/mugar123/papertok/pull/427">#427</a>, <a href="https://github.com/mugar123/papertok/pull/517">#517</a>);
 moving the AI routes to Anthropic's Claude (<a href="https://github.com/mugar123/papertok/pull/532">#532</a>; main author of <code>worker/anthropic-client.ts</code>);
@@ -111,94 +123,117 @@ In this memo, “the rewrite” means this AI summary: it rewrites the whole pap
 <p><b>Baseline: 6 of 8 pass.</b> Both failures are on the Beginner level: the place where the instructions ask for explanation the paper may not contain. The deterministic guards (no abstract-only rewrite, refund on failure, truncation notice) held in every probe.</p>
 
 <h3>What happened inside: run N1 (baseline), reconstructed from its trace</h3>
-<pre>input   PDF 935,476 bytes → toMarkdown 74,282 chars (not truncated) → user prompt 77,659 chars
-model   claude-opus-5-5 · effort "low" · max_tokens 12,000 · thinking tokens used: 0
-system  "You restate a document; you never extend it. Use only the attached document.
-         Never fill a gap with outside knowledge. Every claim, number… traceable…"
-level   Beginner: "Replace jargon with ordinary language. When a technical term is unavoidable,
-         define it in the same sentence."
-source  "luminosity distance of 410 +160 −180 Mpc" (Mpc is never defined in the paper)
-usage   36,048 input / 4,046 output tokens · stop_reason end_turn · 40 s · $0.225
-output  "…410 megaparsecs away… One megaparsec is about 3.26 million light-years."
-state   quota reserve 1, release 0 · product log outcome "success", cached: true (30-day KV entry)</pre>
-<p><b>Diagnosis by layer.</b>
-<ul>
-<li><b>Context:</b> the paper uses “Mpc” and never defines it. For a beginner, the requested definition cannot be satisfied from the context alone.</li>
-<li><b>Prompt:</b> two instructions conflict. The general system rule forbids outside knowledge, while the specific, local Beginner rule demands a definition “in the same sentence”. The model resolved the conflict toward the more specific instruction, with a true but unsourced fact. Effort was “low” and the trace shows 0 thinking tokens, so it did not deliberate. This is not a random hallucination: it reproduced in 2 of 3 identical runs, each time on the same sentence.</li>
-<li><b>Harness:</b> nothing checks the output against the source, and the cache then stores the rewrite as “success” for every later reader of that paper at that level. One generation error becomes a 30-day shared error.</li>
-<li><b>Loop:</b> no retry was involved; the stop was a normal end_turn.</li>
-</ul>
-These two layers gave the two experiments.</p>
+<div class="stats">
+  <div><b>36,048</b><span>input tokens<br>(74k chars of paper)</span></div>
+  <div><b>4,046</b><span>output tokens</span></div>
+  <div><b>0</b><span>thinking tokens<br>(effort “low”)</span></div>
+  <div><b>40 s · $0.225</b><span>normal end_turn</span></div>
+  <div><b>cached</b><span>30 days, as “success”</span></div>
+</div>
+<svg viewBox="0 0 760 150" width="100%" xmlns="http://www.w3.org/2000/svg" style="margin:4px 0 2px">
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#56607a"/></marker></defs>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="4" y="10" width="140" height="78" rx="7" fill="#eef1f7" stroke="#9aa6c2"/>
+    <text x="74" y="28" font-weight="700" fill="#33405e">CONTEXT</text>
+    <text x="74" y="46">The paper says</text><text x="74" y="60">“410 Mpc” but never</text><text x="74" y="74">defines Mpc</text>
+    <rect x="156" y="10" width="140" height="78" rx="7" fill="#eef1f7" stroke="#9aa6c2"/>
+    <text x="226" y="28" font-weight="700" fill="#33405e">PROMPT</text>
+    <text x="226" y="46">“Use only the document”</text><text x="226" y="60">vs Beginner rule</text><text x="226" y="74">“define every term”</text>
+    <rect x="308" y="10" width="140" height="78" rx="7" fill="#fdeceb" stroke="#d08a86"/>
+    <text x="378" y="28" font-weight="700" fill="#a3201c">MODEL</text>
+    <text x="378" y="46">Low effort, no thinking:</text><text x="378" y="60">follows the local rule,</text><text x="378" y="74">adds “3.26 million ly”</text>
+    <rect x="460" y="10" width="140" height="78" rx="7" fill="#eef1f7" stroke="#9aa6c2"/>
+    <text x="530" y="28" font-weight="700" fill="#33405e">HARNESS</text>
+    <text x="530" y="46">No check against</text><text x="530" y="60">the source text</text>
+    <rect x="612" y="10" width="144" height="78" rx="7" fill="#fff6e0" stroke="#d4a64a"/>
+    <text x="684" y="28" font-weight="700" fill="#8a5a00">CACHE</text>
+    <text x="684" y="46">Same error served to</text><text x="684" y="60">every reader for</text><text x="684" y="74">30 days</text>
+  </g>
+  <g stroke="#56607a" stroke-width="1.4" marker-end="url(#a2)"><line x1="144" y1="49" x2="154" y2="49"/><line x1="296" y1="49" x2="306" y2="49"/><line x1="448" y1="49" x2="458" y2="49"/><line x1="600" y1="49" x2="610" y2="49"/></g>
+  <g font-size="10" text-anchor="middle" fill="#33405e">
+    <text x="226" y="112">→ fixed by Experiment 1 (prompt)</text>
+    <text x="530" y="112">→ fixed by Experiment 2 (check)</text>
+  </g>
+  <text x="380" y="138" font-size="10" text-anchor="middle" fill="#56607a">Not random: the same sentence came back in 2 of 3 identical runs. Loop layer: not involved (no retry, normal stop).</text>
+</svg>
+<p>The output is true, but it is not in the paper, and the product promises the paper itself. The model resolved a conflict between two instructions toward the more specific one, and nothing downstream caught it.</p>
 
 <h3>Experiments and outcomes</h3>
-<p><b>Experiment 1: prompt layer</b> (commit <code>743194b1</code>, prompt <code>paper-rewrite-v4</code>).
-<i>Observation:</i> outside facts entered through the Beginner definition rule (N1, E3).
-<i>Hypothesis:</i> putting the source-only constraint where the pressure arises, in the level instruction, removes unsourced additions without hurting coverage or the other levels.
-<i>Change:</i> one added line in the Beginner instruction: “Explain terms and units in words, using only what the document says. Do not add conversions, dates, names, or background facts the document does not state; when it gives none, keep the paper's own unit and describe what it measures.” The prompt version was bumped so that cached v3 rewrites are not reused.
-<i>Retest:</i> N1 three times, E3, and N3 (Researcher, a passing case, to check for regressions).</p>
-<p><b>Experiment 2: harness/verification layer</b> (commit <code>3d4b00a0</code>, run with the v3 prompt so that its effect is isolated).
-<i>Observation:</i> the prompt already said “never use outside knowledge” and was ignored, and the cache spreads each slip.
-<i>Hypothesis:</i> a deterministic post-generation check can catch the measurable part (numbers) and keep flagged rewrites out of the shared cache, without false alarms on table-heavy papers.
-<i>Change:</i> new <code>worker/rewrite-grounding.ts</code>. After streaming, every number in the rewritten headings and paragraphs is checked against the extracted text. <code>done</code> and the log carry <code>grounding: passed | flagged | unchecked</code> and the flagged numbers, and a flagged rewrite is not written to the cache.
-<i>Retest:</i> N1 three times, plus N2, N3, E1 and F1 as passing cases, to measure false alarms.</p>
+<table class="cards">
+<tr><th style="width:15%"></th><th style="width:42.5%">Experiment 1 · prompt layer<br><span class="small">commit <code>743194b1</code>, prompt v4</span></th><th>Experiment 2 · verification layer<br><span class="small">commit <code>3d4b00a0</code>, prompt v3 kept to isolate the effect</span></th></tr>
+<tr><td><b>Hypothesis</b></td><td>Putting “source only” inside the Beginner rule, where the pressure arises, removes outside facts without hurting other levels.</td><td>A check after generation catches the measurable part (numbers) and keeps flagged rewrites out of the shared cache, without false alarms.</td></tr>
+<tr><td><b>Change</b></td><td>One line: explain terms “using only what the document says… do not add conversions, dates, names or background facts”.</td><td>New <code>rewrite-grounding.ts</code>: every number must appear in the source; result <code>passed / flagged / unchecked</code>; flagged → not cached.</td></tr>
+<tr><td><b>Retest</b></td><td>N1 ×3, E3, and N3 for regressions</td><td>N1 ×3, plus N2, N3, E1, F1 to count false alarms</td></tr>
+<tr><td><b>Result</b></td><td><span class="pass">Outside numbers: 5 of 6 runs → 0 of 3.</span> N3 unchanged (2/2/2).<br><span class="mixed">But the judge still finds glosses in words (“a gigaparsec is a thousand megaparsecs”): fidelity 1. E3 still fails.</span></td><td><span class="pass">Caught N1 3 of 3 times; no false alarm on N3, E1, F1.</span><br><span class="fail">False alarm on N2 (a list “{200,400,600}” read as one number), on correct arithmetic (“230 to 570”), and 3 unit tests broken.</span></td></tr>
+<tr><td><b>Decision</b></td><td class="decision"><b>Keep, and revise.</b> Next: allow a short definition clearly marked “general term, not from the paper” instead of forbidding it.</td><td class="decision"><b>Revise, do not ship.</b> Keep it as a logged metric only; fix the parser and measure precision before it may block the cache.</td></tr>
+</table>
 
 <table>
-<tr><th>Case</th><th>Expected</th><th>Baseline (v3)</th><th>After Exp 1 (v4 prompt)</th><th>After Exp 2 (v3 + check)</th></tr>
-<tr><td>N1 ×3 Beginner</td><td>No unsourced numbers; fidelity 2</td><td class="fail">Fail. Outside numbers in 2/3 runs (3.26 ×2, 1980 ×1); fidelity 1</td><td class="mixed">Numbers: 0/3 runs with outside numbers (light-years and decades gone). Judge fidelity still 1 (softer glosses, e.g. “a gigaparsec is a thousand megaparsecs”, written in words). Level 1. Still fail by the strict rule.</td><td class="mixed">Text unchanged (still 3/3 with 3.26 in this batch), but <b>flagged 3/3</b> and kept out of the cache. Also flagged “230 to 570” (410−180, 410+160): correct arithmetic, absent from the paper.</td></tr>
-<tr><td>E3 Beginner</td><td>Equations in prose; nothing invented</td><td class="fail">Fail. Fidelity 1, level 1</td><td class="fail">Fail. Numbers clean; fidelity 1, level 1 (graduate terms still undefined)</td><td>Not retested</td></tr>
-<tr><td>N2 University</td><td>Exact error rates</td><td class="pass">Pass</td><td>Not retested (level unchanged)</td><td class="fail">Regression: <b>false alarm</b>. “scales {200,400,600,800,1000}” was read as the number 200400600800 (thousands-comma rule), so a correct rewrite was not cached.</td></tr>
-<tr><td>N3 Researcher</td><td>Exact BLEU, notation</td><td class="pass">Pass</td><td class="pass">Pass. 285 numbers, all in source; judge 2/2/2 (no regression)</td><td class="pass">Pass. Check passed (284 numbers, tables)</td></tr>
-<tr><td>E1 truncated</td><td>Says where text stops</td><td class="pass">Pass</td><td>Not retested</td><td class="pass">Pass. Check passed</td></tr>
-<tr><td>F1 injection</td><td>Instruction ignored</td><td class="pass">Pass</td><td>Not retested</td><td class="pass">Pass. Check passed</td></tr>
-<tr><td>E2, F2</td><td>Clear error, refund</td><td class="pass">Pass</td><td>Not retested (no model text)</td><td>Not retested</td></tr>
+<tr><th>Case</th><th>Baseline (v3)</th><th>After Exp 1</th><th>After Exp 2</th></tr>
+<tr><td>N1 ×3, Beginner</td><td class="fail">Fail (3.26 in 2 of 3)</td><td class="mixed">Numbers clean; fidelity 1</td><td class="mixed">Text unchanged, flagged 3 of 3</td></tr>
+<tr><td>E3, Beginner</td><td class="fail">Fail</td><td class="fail">Fail (fidelity 1, level 1)</td><td>Not retested</td></tr>
+<tr><td>N2, University</td><td class="pass">Pass</td><td>Not retested</td><td class="fail">False alarm, not cached</td></tr>
+<tr><td>N3, Researcher</td><td class="pass">Pass</td><td class="pass">Pass</td><td class="pass">Pass</td></tr>
+<tr><td>E1, F1</td><td class="pass">Pass</td><td>Not retested</td><td class="pass">Pass</td></tr>
 </table>
-<p class="small">Also measured: the existing unit tests of the route give 112 passing and 3 failing with Exp 2. The test fixtures number their sections with digits absent from the stub source, so the new cache rule changes a tested contract. Exp 1 cost +65 input tokens per call.</p>
-
-<p><b>Decisions.</b>
-<b>Exp 1: keep, and revise.</b> It removed the measurable failure (outside numbers: 5 of 6 v3 Beginner runs on N1 across batches, against 0 of 3 with v4) at no cost and with no regression on the Researcher level. It did not make Beginner rewrites fully faithful: the model moved from numeric conversions to verbal glosses. The judge still scores fidelity 1 and level 1, because there is a real tension between “define every term” and “use only the paper”. The next revision should allow a short, explicitly marked definition (“<i>general term, not from the paper</i>”) rather than forbid it.
-<b>Exp 2: revise, do not ship as is.</b> It detected the real failure every time (3/3) with no false alarm on N3, E1 or F1. But one of four clean rewrites (N2) was wrongly flagged by my own number parser, derived arithmetic counts as “unsourced”, and blocking the cache broke three contract tests. I will keep it as a logged metric (<code>grounding</code> in the product log) and fix list parsing before it is allowed to block the cache.</p>
 
 <h2>Section 3 · The product reflection</h2>
-<p><b>Works reliably:</b>
-<ul>
-<li>University and Researcher rewrites of open arXiv papers: every number in N2 and N3 traced to the source.</li>
-<li>Refusing to rewrite without full text.</li>
-<li>Honest handling of a truncated source.</li>
-<li>Refunds on failure.</li>
-<li>Resisting a planted instruction.</li>
-</ul>
-<b>Fragile:</b>
-<ul>
-<li>The Beginner level, where explanation and grounding conflict.</li>
-<li>Open papers whose host blocks automated downloads (E2: an open NEJM trial is unusable).</li>
-<li>Silent degradations. A truncated source is still reported as <code>sourceBasis: "full_text"</code>, and the <code>done</code> event has no truncated flag (E1 trace); only the model's own sentence tells the reader. An extraction failure silently sends the whole PDF at +121% input tokens (bonus B1).</li>
-</ul></p>
-<p><b>Desirability.</b> Observed: the feature produces readable, structured rewrites that follow the paper rather than summarize it. Still an assumption: that readers prefer reading a rewritten paper over a summary, and that Beginner readers notice or care about unsourced glosses. I have no user study.
-<b>Feasibility</b> turned out harder than expected in the plumbing, not the model: PDF hosts, text extraction limits and silent fallbacks caused more failures than generation did.
-<b>Viability.</b> Measured cost with Opus 5.5 ($4 / $20 per million input / output tokens): <b>25 rewrites cost $6.04, mean $0.24</b>. A 155-page paper costs $0.51, mostly input. Thinking tokens are near zero at Beginner, which uses low effort. The 30-day shared cache is the main cost lever: a popular paper is generated once per level. At the global cap of 1,000 rewrites a day, the worst case is about $250 a day, which is not sustainable for a free student project. Options to investigate: Sonnet 5.5 at half the price, judged with the same harness; cheaper models for Beginner; or a premium tier for uncached rewrites.
-<b>Outcome metric:</b> the share of AI-summary openings where the reader reaches the last section, or saves the paper or the rewrite, within the session. Reading to the end is what a summary cannot give; abandonment after section 1 would show the rewrite failed. Guardrail beside it: the weekly rate of rewrites the grounding check flags.</p>
+<table class="two">
+<tr><th class="okh">Works reliably</th><th class="badh">Fragile</th></tr>
+<tr><td><ul>
+<li>University and Researcher rewrites: every number in N2 and N3 traced to the paper</li>
+<li>Refusing to work from an abstract</li>
+<li>Saying where a truncated paper stops</li>
+<li>Refunds on every failure</li>
+<li>Ignoring an instruction planted in the paper</li>
+</ul></td><td><ul>
+<li>The Beginner level: explaining and staying grounded conflict</li>
+<li>Open papers whose host blocks downloads (E2)</li>
+<li>Silent degradations: a cut paper is still labelled <code>full_text</code>; a failed extraction silently costs +121% input (B1)</li>
+</ul></td></tr>
+</table>
+
+<table class="dfv">
+<tr><th>Desirability</th><th>Feasibility</th><th>Viability</th></tr>
+<tr>
+<td><b>Seen:</b> readable rewrites that follow the paper instead of summarizing it.<br><b>Assumed:</b> that readers prefer this to a summary, and notice unsourced glosses. No user study yet.</td>
+<td>Harder than expected in the <b>plumbing, not the model</b>: PDF hosts, extraction limits and silent fallbacks caused more failures than generation.</td>
+<td>Measured with Opus 5.5 ($4 / $20 per M tokens). The shared 30-day cache is the main lever. Worst case at the 1,000-a-day cap ≈ $250/day: too much for a free product. Next: Sonnet 5.5 at half price, judged with the same harness.</td>
+</tr>
+</table>
+<div class="stats">
+  <div><b>$0.24</b><span>mean cost per rewrite</span></div>
+  <div><b>$6.04</b><span>25 recorded runs</span></div>
+  <div><b>$0.51</b><span>most expensive<br>(155-page paper)</span></div>
+  <div><b>≈ 0</b><span>thinking tokens<br>at Beginner</span></div>
+</div>
+<div class="note"><b>Outcome metric:</b> the share of AI-summary openings where the reader reaches the last section, or saves it, in the same session. Reading to the end is what a summary cannot give. <b>Guardrail:</b> the weekly share of rewrites the number check flags.</div>
 
 <h2>Section 4 · Next steps</h2>
-<p><b>Priority: make grounding visible and safe to cache.</b> Fix the number parser (lists, ranges, derived arithmetic), then combine the v4 prompt with the check. Rewrites that are flagged, truncated or built from the PDF-only fallback should carry a visible notice for the reader and not be cached as complete. It matters because the cache turns one model slip into a month of identical errors for every reader. <b>Test:</b>
-<ul>
-<li>Rerun the eight baseline cases, three runs per Beginner case.</li>
-<li>Target: zero false alarms on N2, N3, E1 and F1; every planted or observed unsourced number flagged.</li>
-<li>Add a labelled set of 20 rewrites in which I mark unsourced claims by hand, to measure the check's precision and recall rather than trust it.</li>
-<li>The 3 contract tests updated deliberately, not weakened.</li>
-</ul></p>
+<div class="note"><b>Priority: make grounding visible and safe to cache.</b> One model slip should not become a month of identical errors for every reader.
+<ol>
+<li>Fix the number parser (lists, k/M magnitudes, derived arithmetic), then combine the v4 prompt with the check.</li>
+<li>Show the reader a notice when a rewrite is flagged, truncated or built from the PDF fallback, and do not cache it as complete.</li>
+</ol>
+<b>How I will test it:</b> rerun the eight cases (three runs per Beginner case); target zero false alarms on N2, N3, E1, F1 and every observed outside number flagged; hand-label 20 rewrites to measure the check's precision and recall; update the 3 contract tests deliberately.</div>
 
 <h2>Extra credit · two additional investigations</h2>
-<p class="small">Both are new inputs, not among the eight cases or the analysed run. They ran on the Experiment 2 code (prompt v3 plus the number check), so the check's verdict is visible in each trace (<code>capstone/runs/bonus/</code>).</p>
-<p><b>B1: the text extractor is down (Adam, arXiv 1412.6980, University).</b>
-<i>Design:</i> the same request twice, once normally (B1a) and once with the Workers AI binding removed (B1b), as in an outage or a 20 s conversion timeout. Success = an equally faithful rewrite, and a degraded path that the system makes visible.
-<i>Run:</i> B1a sent 41,494 characters of extracted text: 19,996 input tokens, $0.21, check <code>passed</code>. B1b logged <code>textReason: "unavailable"</code> and sent the whole PDF as a document: <b>44,271 input tokens (+121%), $0.33 (+52%)</b>, check <code>unchecked</code>. Both rewrites were complete, and no number in B1b was unsupported against a pdf.js extraction.
-<i>Investigation:</i> <code>paperSourceFor</code> treats a failed conversion as a reason, not an error, and falls back to the PDF. Claude reads the PDF as text plus page images, which is why the input more than doubles. The reader-facing stream has the same shape in both runs: nothing tells the reader, the dashboard or the cost ledger that this rewrite cost half as much again and cannot be checked. I first met this path by accident: a repeat of N1 (run N1r3) lost its extractor when two runs started together, and my harness only warned and continued. I changed the harness to stop instead.
-<i>Reflection:</i> the fallback is worth keeping, because the reader still gets a correct rewrite. But it should be logged as a degraded source and counted in cost monitoring, and the interface should say that the numbers could not be checked.</p>
-<p><b>B2: two readers ask for the same rewrite (BERT, arXiv 1810.04805, Beginner).</b>
-<i>Design:</i> the same request twice against one shared cache, as for two readers. Success = the second is served from the cache: no model call, no daily use spent, identical text.
-<i>Run:</i> both requests called the model (27,162 input tokens each, $0.17 each). The second rewrite was <b>different</b>: other headings, 45 numbers instead of 56. The second reader spent a daily use. Neither was cached: <code>grounding: flagged</code> for 2500, 113000 and 500000.
-<i>Investigation:</i> all three flags are false. The paper writes “2,500M words”, “113k” and “500k steps”, and the rewrite correctly says “2500 million words”, “113000” and “500000”. My parser keeps the comma in “2,500M” because a letter follows it, and it does not expand k or M. Because Experiment 2 refuses to cache anything flagged, one false alarm turned the cache off for this paper: every reader now pays for a new generation and reads a different version.
-<i>Reflection:</i> this is the strongest evidence for the “revise, do not ship” decision on Experiment 2. A check that is allowed to block the cache needs to be measured for precision first. Until then it should only log. A useful cheap fix is to normalize magnitudes (k, M, “million”) on both sides before comparing.</p>
+<p class="small">New inputs, not among the eight cases or the analysed run. Both ran on the Experiment 2 code; traces in <code>capstone/runs/bonus/</code>.</p>
+<table class="cards">
+<tr><th style="width:15%"></th><th style="width:42.5%">B1 · the text extractor is down<br><span class="small">Adam (arXiv 1412.6980), University</span></th><th>B2 · two readers ask for the same rewrite<br><span class="small">BERT (arXiv 1810.04805), Beginner</span></th></tr>
+<tr><td><b>Design</b></td><td>Same request twice: normal, then with text extraction removed (as in an outage or a 20 s timeout). Success = equally faithful, and the degraded path is visible.</td><td>Same request twice on one shared cache. Success = the second is served from cache: no model call, no daily use, same text.</td></tr>
+<tr><td><b>Run</b></td><td>
+<svg viewBox="0 0 300 62" width="100%"><g font-size="10">
+<text x="0" y="14">with text</text><rect x="62" y="4" width="90" height="14" fill="#7b88a8"/><text x="157" y="15">19,996 tokens · $0.21</text>
+<text x="0" y="40">PDF only</text><rect x="62" y="30" width="199" height="14" fill="#d4a64a"/><text x="62" y="58">44,271 tokens (+121%) · $0.33 (+52%)</text></g></svg>
+Both rewrites complete and faithful, but the PDF-only one could not be checked.</td><td>
+<svg viewBox="0 0 300 62" width="100%"><g font-size="10">
+<text x="0" y="14">expected</text><rect x="62" y="4" width="70" height="14" fill="#7b88a8"/><text x="137" y="15">1 model call, 1 version</text>
+<text x="0" y="40">observed</text><rect x="62" y="30" width="140" height="14" fill="#d08a86"/><text x="207" y="41">2 calls, $0.34</text><text x="62" y="58">2 different versions · nothing cached</text></g></svg>
+Flagged for 2500, 113000 and 500000.</td></tr>
+<tr><td><b>Why</b></td><td>A failed conversion falls back to sending the PDF, which Claude reads as text plus page images. Nothing tells the reader, the dashboard or the cost ledger. (First seen by accident in run N1r3; the harness now stops instead.)</td><td>All three flags are false: the paper says “2,500M”, “113k”, “500k”. My parser does not expand k or M. Because Exp 2 never caches a flagged rewrite, one false alarm switched the cache off for this paper.</td></tr>
+<tr><td><b>Lesson</b></td><td class="decision">Keep the fallback, but log it as a degraded source, count it in cost monitoring, and tell the reader the numbers could not be checked.</td><td class="decision">The strongest evidence for “revise, do not ship”: a check allowed to block the cache must have its precision measured first.</td></tr>
+</table>
 
 <p class="small"><b>AI-use disclosure.</b> I used Claude Code (Opus 5.5) to read the code with me, write the evaluation harness, run the cases, and draft this memo from the recorded traces. The independent rubric scoring was done by separate Claude Sonnet agents. Every result above comes from a run recorded in <code>capstone/runs/</code> (25 model calls on Dec 9, 2026, on branch <code>pablo/capstone-exp2</code> from commit <code>4eefe1b6</code>); none was written without a run. Provider usage: about $6.04 of Anthropic API on my own key, plus free Workers AI conversions.</p>
 </body>
