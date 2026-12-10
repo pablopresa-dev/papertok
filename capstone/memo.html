@@ -45,10 +45,7 @@
 <h1>PaperTok: the “AI summary” paper rewrite</h1>
 <div class="sub">TAC 376 Engineering AI Products · Capstone engineering memo · Pablo Presa Carrera · December 9, 2026</div>
 
-<div class="note"><b>Links.</b> Live app: <a href="https://papertok.app">papertok.app</a> ·
-Repository: <a href="https://github.com/mugar123/papertok">github.com/mugar123/papertok</a> (my fork: <a href="https://github.com/pablopresa-dev/papertok">pablopresa-dev/papertok</a>) ·
-Evaluation branch with harness, cases, every trace and both experiments: <a href="https://github.com/pablopresa-dev/papertok/tree/pablo/capstone-exp2/capstone">pablopresa-dev/papertok · pablo/capstone-exp2 /capstone</a> ·
-Baseline: tag <code>capstone-baseline</code> = commit <code>58fd84fe</code> (main on Dec 9, 2026). No credentials appear in this memo, the traces or the repository.</div>
+<div class="note"><b>Live app:</b> <a href="https://papertok.app">papertok.app</a> · <b>Code:</b> <a href="https://github.com/mugar123/papertok">github.com/mugar123/papertok</a> · <b>Evaluation</b> (cases, traces, experiments): <a href="https://github.com/pablopresa-dev/papertok/tree/pablo/capstone-exp2/capstone">pablopresa-dev/papertok, branch <code>pablo/capstone-exp2</code></a></div>
 
 <h3>Change of project, and authorship</h3>
 <p><b>Pivot.</b> My approved proposal was <i>Ticket Layer</i>, an MCP tool layer to compare resale tickets across providers. I did not build it. Looking closer, existing tools already compare ticket prices, so it offered little that was new, and I was not motivated to build something without a differential value. I was already building PaperTok every day as part of its team, a product I care about, much further along and with two real AI capabilities in production. The instructor approved the switch by email. Studying it here meant applying the course to work I would continue anyway, and to a product with real users. What I learned: choose a capstone where the evaluation changes decisions you will actually make.</p>
@@ -227,6 +224,6 @@ Flagged for 2500, 113000 and 500000.</td></tr>
 <tr><td><b>Lesson</b></td><td class="decision">Keep the fallback, but log it as a degraded source, count it in cost monitoring, and tell the reader the numbers could not be checked.</td><td class="decision">The strongest evidence for “revise, do not ship”: a check allowed to block the cache must have its precision measured first.</td></tr>
 </table>
 
-<p class="small"><b>AI-use disclosure.</b> I used Claude Code (Opus 5.5) to read the code with me, write the evaluation harness, run the cases, and draft this memo from the recorded traces. The independent rubric scoring was done by separate Claude Sonnet agents. Every result above comes from a run recorded in <code>capstone/runs/</code> (25 model calls on Dec 9, 2026, on branch <code>pablo/capstone-exp2</code> from commit <code>4eefe1b6</code>); none was written without a run. Provider usage: about $6.04 of Anthropic API on my own key, plus free Workers AI conversions.</p>
+<p class="small"><b>AI-use disclosure.</b> I used Claude Code (Opus 5.5) to read the code with me, write the evaluation harness, run the cases, and draft this memo from the recorded traces. The independent rubric scoring was done by separate Claude Sonnet agents. Every result above comes from a run recorded in <code>capstone/runs/</code> (25 model calls on Dec 9, 2026, on branch <code>pablo/capstone-exp2</code> from commit <code>4eefe1b6</code>); none was written without a run. Baseline: tag <code>capstone-baseline</code> = commit <code>58fd84fe</code> (main on Dec 9, 2026). No credentials appear in this memo, the traces or the repository. Provider usage: about $6.04 of Anthropic API on my own key, plus free Workers AI conversions.</p>
 </body>
 </html>
